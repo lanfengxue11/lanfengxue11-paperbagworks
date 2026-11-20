@@ -13,6 +13,51 @@ def get_base64_image(rel_path):
 # =========================================================================
 SIGNATURE_PRODUCTS = [
   {
+    "id": "custom-wine-bottle-paper-bags",
+    "slug": "custom-wine-bottle-paper-bags",
+    "itemNum": "09",
+    "tag": "WINERY & SPIRITS · HEAVY DUTY",
+    "category": "Luxury & Gift",
+    "categorySlug": "luxury-gift",
+    "title": "Reinforced Wine & Spirits Bottle Paper Bag",
+    "pdpTitle": "Custom Heavy-Duty Wine Bottle Paper Bags with Reinforced Base & Soft Cord Handles",
+    "amazonTitle": "Custom Wine Bottle Paper Bags with Handles - 250 GSM Heavyweight Single & Double Bottle Gift Bags for Wineries, Distilleries, Liquor Stores, Holiday Gifting and Corporate Events",
+    "seoTitle": "Custom Wine Bottle Paper Bags Wholesale | Single & Double Bottle Carriers | Paper Bag Works",
+    "metaDescription": "Heavy-duty custom wine bottle paper bags in 250-350 GSM reinforced kraft & cardstock. Engineered for 750ml single & double bottles with 12 lbs load test and luxury foil stamping. Factory direct.",
+    "primaryKeywords": ["wine bottle bags", "custom wine gift bags", "single bottle paper bag", "double wine bottle carrier", "liquor bottle packaging", "luxury bottle gift bags"],
+    "image": "assets/images/products/product-07-lamour-ribbon-bow-gift.webp",
+    "badge": "Tested 12 lbs Heavy Load Support",
+    "rating": "4.9 / 5.0 (580+ Global Reviews)",
+    "ranking": "#1 Best Seller in Winery & Bottle Packaging",
+    "description": "Engineered for 750ml wine, champagne and craft spirits bottles with 250–350 GSM heavy cardstock, reinforced bottom baseplate and anti-pinch cotton cord handles.",
+    "specs": {
+      "moq": "100 PCS",
+      "gsmRange": "250 – 350 GSM Rigid Art Card / Heavy Kraft",
+      "handles": "Reinforced Cotton Cord / 25mm Grosgrain Ribbon / Die-Cut Grip",
+      "printing": "Precision Offset / Metallic Gold & Copper Foil / Spot UV / Embossing",
+      "certifications": "FSC® 100% Recyclable, Heavy-Load Drop Tested",
+      "leadTime": "5–8 Business Days"
+    },
+    "features": [
+      { "title": "Zero-Sag 600 GSM Bottom Board", "desc": "Reinforced rigid bottom insert board prevents base puncture or sagging when carrying heavy 750ml glass bottles." },
+      { "title": "Anti-Pinch Ergonomic Soft Handles", "desc": "Thick braided cotton cord or wide grosgrain ribbon distributes bottle weight comfortably across fingers." },
+      { "title": "Precision Tall Bottle Dimensions", "desc": "Custom tall dielines ensure bottle necks remain fully protected during transit without tipping over." },
+      { "title": "Luxury Foil & Texture Finishing", "desc": "Elevate your winery or distillery branding with hot metallic foil stamping, tactile debossing and matte velvet lamination." }
+    ],
+    "sizes": [
+      { "label": "Single 750ml Standard Bottle", "dimensions": "110 × 90 × 350 mm (4.3 × 3.5 × 13.8 in)", "use": "Standard 750ml Wine, Bordeaux, Burgundy, Olive Oil", "badge": "Single Bottle" },
+      { "label": "Double 750ml Dual Carrier", "dimensions": "180 × 90 × 350 mm (7.1 × 3.5 × 13.8 in)", "use": "Dual 750ml Bottles, Gift Sets, Winery Tasting Pairs", "badge": "Double Bottle" },
+      { "label": "Champagne / Magnum Bottle", "dimensions": "130 × 110 × 380 mm (5.1 × 4.3 × 15.0 in)", "use": "Champagne, Prosecco, 1.5L Magnums, Spirits Decanters", "badge": "Magnum / Decanter" }
+    ],
+    "colors": ["Midnight Matte Black (300 GSM)", "Natural Heavy Brown Kraft (250 GSM)", "Pure White Ivory Card (300 GSM)", "Deep Burgundy Red (300 GSM)", "Forest Green Heritage (300 GSM)"],
+    "handlesList": ["Thick Braided Cotton Cord (8mm)", "Wide Grosgrain Ribbon (25mm)", "Twisted Paper Rope with Eyelets", "Die-Cut Reinforced Handle"],
+    "faqs": [
+      { "q": "Are these bags strong enough for heavy glass wine bottles?", "a": "Yes! Each bag is reinforced with a 600 GSM bottom insert and turn-top hem, laboratory load-tested to hold over 12 lbs (5.5 kg) without tearing or bottom failure." },
+      { "q": "Can we print metallic gold foil or embossed logos on dark black/kraft paper?", "a": "Yes! We specialize in metallic gold, rose gold, silver and copper hot foil stamping, combined with blind debossing and spot UV gloss." },
+      { "q": "What is the MOQ for custom branded wine bottle bags?", "a": "Our minimum order quantity starts from just 100 pcs for custom foil stamped or screen-printed wine bags, with 5-8 business days production turnaround." }
+    ]
+  },
+  {
     "id": "kraft-paper-bags-with-handles",
     "slug": "kraft-paper-bags-with-handles",
     "itemNum": "01",
