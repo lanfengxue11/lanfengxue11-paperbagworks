@@ -223,7 +223,7 @@ export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
             </select>
           </label>
         </div>
-        <label>Delivery country (optional)<input name="delivery_country" placeholder="Country and postal code" /></label>
+        <label>Delivery country (optional)<input name="delivery_country" placeholder="Country" /></label>
         <label>Size and finish requirements
           <textarea
             name="requirements"
