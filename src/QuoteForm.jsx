@@ -45,6 +45,7 @@ export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
     <form className="quote-form" action={endpoint} method="post" onSubmit={handleSubmit}
       onChange={() => { if (!busy) setStatus('idle'); }}>
       <style>{`
+        @media (min-width: 769px) { .quote-card > .quote-form { align-self: center; } }
         .quote-form, .quote-form .form-row, .quote-form label,
         .quote-form select, .quote-form input { min-width: 0; }
         .quote-fields { display: grid; gap: 15px; min-width: 0; border: 0; padding: 0; margin: 0; }
