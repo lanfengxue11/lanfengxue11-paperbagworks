@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, LoaderCircle, Paperclip } from 'lucide-react';
 const recipient = 'linyun@bomballoon.com';
 const formEndpoint = 'https://formsubmit.co/' + recipient;
 const maxBytes = 10_000_000;
+const receiptPath = '/quote-received';
 
 function warmConnection() {
   if (document.querySelector('link[rel="preconnect"][href="https://formsubmit.co"]')) return;
@@ -12,6 +13,30 @@ function warmConnection() {
   link.href = 'https://formsubmit.co';
   link.crossOrigin = 'anonymous';
   document.head.append(link);
+}
+
+function prepareUpload() {
+  if (document.querySelector('link[data-quote-receipt]')) return;
+  // Native form navigation uses a different connection pool from anonymous fetch.
+  const link = document.createElement('link');
+  link.rel = 'preconnect';
+  link.href = 'https://formsubmit.co';
+  const receipt = document.createElement('link');
+  receipt.rel = 'prefetch';
+  receipt.href = receiptPath;
+  receipt.dataset.quoteReceipt = '';
+  document.head.append(link, receipt);
+}
+
+function draftEmail(form) {
+  const data = new FormData(form);
+  const lines = [
+    ['Name', 'name'], ['Company', 'company'], ['Email', 'email'],
+    ['Phone / WhatsApp', 'phone'], ['Bag type', 'bag_type'],
+    ['Quantity', 'quantity'], ['Requirements', 'requirements']
+  ].filter(([, key]) => data.get(key)).map(([label, key]) => label + ': ' + data.get(key));
+  const body = encodeURIComponent(lines.join('\r\n'));
+  window.location.href = 'mailto:' + recipient + '?subject=Paper%20Bag%20Works%20quote%20request&body=' + body;
 }
 
 function ArtworkAttachment() {
@@ -30,6 +55,7 @@ function ArtworkAttachment() {
       message = 'Please choose a file up to 10 MB or remove it to continue.';
     }
     input.current.setCustomValidity(message);
+    if (file && !message) prepareUpload();
     setFileName(file?.name || '');
     setError(message);
   }
@@ -61,7 +87,9 @@ function ArtworkAttachment() {
         {fileName && <button type="button" onClick={removeFile}>Remove</button>}
       </div>
       <div id="quote-file-help" aria-live="polite">
-        {error ? <span role="alert">{error}</span> : 'One PDF, JPG or PNG file up to 10 MB.'}
+        {error ? <span role="alert">{error}</span> : fileName
+          ? 'When you submit, a separate tab will open for file verification. This page will stay open.'
+          : 'One PDF, JPG or PNG file up to 10 MB.'}
       </div>
     </div>
   );
@@ -70,12 +98,14 @@ function ArtworkAttachment() {
 export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
   const [status, setStatus] = useState('idle');
   const [revision, setRevision] = useState(0);
-  const [frameKey, setFrameKey] = useState(0);
+  const [fileUnconfirmed, setFileUnconfirmed] = useState(false);
   const pending = useRef(null);
-  const busy = ['sending', 'uploading', 'verification'].includes(status);
+  const busy = status === 'sending' || status === 'uploading';
+  const formRef = useRef(null);
 
   useEffect(() => () => {
     clearTimeout(pending.current?.timer);
+    clearInterval(pending.current?.check);
     pending.current?.controller.abort();
     pending.current = null;
   }, []);
@@ -84,7 +114,8 @@ export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
     if (!request || pending.current !== request) return;
     clearTimeout(request.timer);
     pending.current = null;
-    if (request.upload) setFrameKey(value => value + 1);
+    clearInterval(request.check);
+    setFileUnconfirmed(request.upload && result === 'error');
     if (result === 'success') {
       setPrefilledNote?.('');
       setRevision(value => value + 1);
@@ -92,39 +123,55 @@ export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
     setStatus(result);
   }
 
-  // Only the same-origin return page confirms a file submission.
-  function onFrameLoad(event) {
-    const request = pending.current;
-    if (!request?.upload) return;
-    const doc = event.currentTarget.contentDocument;
-    if (!doc) {
-      setStatus('verification');
-    } else if (doc.URL !== 'about:blank') {
-      const url = new URL(doc.URL);
-      const received = /^\/quote-received(\.html)?$/.test(url.pathname)
-        && doc.title === 'Quote received | Paper Bag Works';
-      finish(request, received ? 'success' : 'error');
+  function submitFile(form, request) {
+    // Allow FormSubmit to run its normal verification in a top-level browsing context.
+    const target = 'quote_' + crypto.randomUUID();
+    const tab = window.open('about:blank', target);
+    if (!tab) {
+      finish(request, 'blocked');
+      return;
     }
+    tab.opener = null;
+    tab.document.title = 'Sending inquiry | Paper Bag Works';
+    tab.document.body.textContent = 'Sending your inquiry and attachment… Please complete any verification that follows.';
+    form.target = target;
+    form.elements._next.value = location.origin + receiptPath;
+    form.submit();
+    setStatus('uploading');
+    request.check = setInterval(() => {
+      if (tab.closed) {
+        finish(request, 'error');
+        return;
+      }
+      try {
+        if (tab.location.origin === location.origin && tab.location.pathname === receiptPath
+          && tab.document.title === 'Quote received | Paper Bag Works') {
+          finish(request, 'success');
+          tab.close();
+        }
+      } catch {
+        // FormSubmit is cross-origin until it redirects back to the receipt.
+      }
+    }, 350);
   }
 
   async function submit(event) {
     event.preventDefault();
     if (pending.current) return;
     const form = event.currentTarget;
-    const upload = Boolean(form.elements.attachment.files.length);
+    const file = form.elements.attachment.files[0];
+    const upload = Boolean(file);
+    const timeout = upload ? 60000 + Math.ceil(file.size / 200000) * 1000 : 25000;
     const request = { upload, controller: new AbortController() };
     pending.current = request;
     request.timer = setTimeout(() => {
       request.controller.abort();
       finish(request, 'error');
-    }, upload ? 180000 : 45000);
+    }, timeout);
 
     try {
       if (upload) {
-        // Keep FormSubmit's native multipart handling, including any CAPTCHA.
-        form.elements._next.value = location.origin + '/quote-received.html';
-        form.submit();
-        setStatus('uploading');
+        submitFile(form, request);
         return;
       }
       const body = new FormData(form);
@@ -146,14 +193,19 @@ export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
   }
 
   return (
-    <form className="quote-form" action={formEndpoint} method="post"
-      encType="multipart/form-data" target="quote-result" onSubmit={submit}
+    <form ref={formRef} className="quote-form" action={formEndpoint} method="post"
+      encType="multipart/form-data" target="_blank" onSubmit={submit}
       onFocus={warmConnection} onChange={() => { if (!busy) setStatus('idle'); }}>
       <style>{`
         .quote-fields { display: grid; gap: 15px; min-width: 0; border: 0; padding: 0; margin: 0; }
         .quote-form .form-submit:disabled { cursor: wait; opacity: .85; transform: none; }
         .quote-form .form-submit.sent { cursor: default; opacity: 1; }
-        .quote-form iframe { width: 100%; height: 410px; border: 1px solid var(--eco-line); }
+        .quote-form .quote-alternative {
+          border: 0; padding: 4px 0; background: transparent; color: var(--eco);
+          cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px;
+        }
+        .quote-form .quote-wait { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+        .quote-form .quote-error { display: grid; gap: 6px; line-height: 1.5; }
         .quote-form .form-feedback a { text-decoration: underline; overflow-wrap: anywhere; }
         .quote-form .form-feedback[role=alert] { color: #8b2727; background: #fff5f5; border-color: #efcbcb; }
         @media (prefers-reduced-motion: no-preference) {
@@ -236,7 +288,7 @@ export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
       <button className={status === 'success' ? 'button form-submit sent' : 'button form-submit'}
         type="submit" disabled={busy || status === 'success'} aria-live="polite">
         {busy ? <><LoaderCircle className="quote-spinner" size={17} aria-hidden="true" />
-          {status === 'sending' ? 'Sending inquiry…' : status === 'uploading' ? 'Sending inquiry and file…' : 'Check submission below'}
+          {status === 'sending' ? 'Sending inquiry…' : 'Sending inquiry and file…'}
         </> : status === 'success' ? <><Check size={17} /> Inquiry sent</>
           : status === 'error' ? 'Try again' : <>Get a free quote &amp; mockup <ArrowUpRight size={17} /></>}
       </button>
@@ -245,19 +297,29 @@ export default function QuoteForm({ prefilledNote = '', setPrefilledNote }) {
           <Check size={18} aria-hidden="true" /> Thank you! We received your inquiry and will email you within 24 hours.
         </div>
       )}
+      {busy && (
+        <p className="quote-wait">
+          {status === 'uploading' ? 'Finish any verification in the new tab. Keep this page open.' : 'Please keep this page open.'}{' '}
+          <button className="quote-alternative" type="button" onClick={() => {
+            const request = pending.current;
+            request?.controller.abort();
+            finish(request, 'error');
+          }}>Stop waiting</button>
+        </p>
+      )}
+      {status === 'blocked' && (
+        <div className="form-feedback quote-error" role="alert">
+          Allow pop-ups for this site to submit a file, or remove the file to send your inquiry here.
+          <button className="quote-alternative" type="button" onClick={() => draftEmail(formRef.current)}>Open email and attach the file manually</button>
+        </div>
+      )}
       {status === 'error' && (
-        <div className="form-feedback" role="alert">
-          <span>We couldn’t confirm your submission. Your details are still here. Try again or email <a href={'mailto:' + recipient}>{recipient}</a>.</span>
+        <div className="form-feedback quote-error" role="alert">
+          <span>We couldn’t confirm receipt. Your details are still here. You can retry or email <a href={'mailto:' + recipient}>{recipient}</a>.</span>
+          <span><button className="quote-alternative" type="button" onClick={() => draftEmail(formRef.current)}>Open email with my details</button>
+          {fileUnconfirmed && ' — please attach your file in the email app.'}</span>
         </div>
       )}
-      {status === 'verification' && (
-        <div className="form-feedback" role="status">
-          <span>Complete any verification below. If it doesn’t load, email <a href={'mailto:' + recipient}>{recipient}</a>.</span>
-          <button type="button" onClick={() => finish(pending.current, 'error')}>Cancel</button>
-        </div>
-      )}
-      <iframe name="quote-result" title="Inquiry verification" hidden={status !== 'verification'}
-        onLoad={onFrameLoad} key={'frame-' + frameKey} />
     </form>
   );
 }
