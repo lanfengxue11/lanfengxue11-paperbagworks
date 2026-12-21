@@ -1,3 +1,4 @@
+import SpotPrint from './SpotPrint';
 import HomeBanner from './HomeBanner';
 import FactoryFilm from './FactoryFilm';
 import QuoteForm from './QuoteForm';
@@ -553,6 +554,7 @@ export function App({ isFactory = false }) {
                 </a>
               </div>
             </section>
+            <SpotPrint />
             <div className="material-callout">
               <div>
                 <span className="eyebrow">SAMPLE KIT</span>
