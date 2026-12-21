@@ -87,7 +87,11 @@ export default function ShowcaseSections() {
         <div className="factory-grid">
           {factoryItems.map((item) => (
             <article key={item.id} className="factory-card">
-              <div className="factory-card-img-wrap">
+              <a
+                className="factory-card-img-wrap"
+                href="https://www.paperbagworks.com/factory"
+                aria-label={`Explore our factory: ${item.title}`}
+              >
                 <img 
                   src={item.img} 
                   alt={item.title} 
@@ -96,7 +100,7 @@ export default function ShowcaseSections() {
                   decoding="async"
                 />
                 <div className="factory-card-overlay" />
-              </div>
+              </a>
               <div className="factory-card-body">
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
