@@ -18,14 +18,17 @@ export default function CompanyProfile() {
         </div>
         <div className="profile-topics">
           <article>
+            <img className="profile-scene" src="/assets/images/factory-tour/company-print.webp" alt="Color swatches, paper samples and a green paper bag with a cotton handle" width="1024" height="508" loading="lazy" decoding="async" />
             <h3><Printer size={23} strokeWidth={1.6} aria-hidden="true" />Printing &amp; materials</h3>
             <p>We specialize in paper bag printing and support both digital printing and traditional offset printing. Our commonly used materials include kraft paper and white card paper, meeting diverse brand requirements in terms of texture, strength, appearance, and cost. Whether you need a small trial order, brand samples, or bulk purchasing, we can provide suitable printing and production solutions based on your needs.</p>
           </article>
           <article>
+            <img className="profile-scene" src="/assets/images/factory-tour/company-packing.webp" alt="A small batch of paper bags being placed in a carton" width="1024" height="510" loading="lazy" decoding="async" />
             <h3><PackageCheck size={23} strokeWidth={1.6} aria-hidden="true" />Small orders &amp; delivery</h3>
             <p>Our key strength lies in small-batch customization and fast delivery. We support custom orders from <strong>50 pieces</strong>, and qualifying orders can be delivered in as fast as <strong>72 hours</strong>. This helps customers reduce inventory pressure, shorten lead times, and purchase paper bags in a more flexible and cost-effective way. By combining digital printing and traditional offset printing, we strive to balance print quality, delivery speed, and cost for our customers.</p>
           </article>
           <article>
+            <img className="profile-scene" src="/assets/images/factory-tour/company-service.webp" alt="A consultant and a customer reviewing paper bag samples" width="1024" height="510" loading="lazy" decoding="async" />
             <h3><Handshake size={23} strokeWidth={1.6} aria-hidden="true" />Service &amp; industries</h3>
             <p>Since our establishment, we have remained customer-oriented and focused on print quality, delivery efficiency, and responsive service. Boomba is committed to becoming a reliable paper bag customization partner, providing practical paper bag packaging solutions for retail, food and beverage, apparel, beauty, gifts, events, and other applications.</p>
           </article>
