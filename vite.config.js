@@ -12,6 +12,7 @@ export default defineConfig({
     manifest: true,
     rollupOptions: {
       input: {
+        factory: resolve(__dirname, 'factory.html'),
         main: resolve(__dirname, 'index.html'),
         sizeOptions: resolve(__dirname, 'size-options.html'),
         quote: resolve(__dirname, 'request-a-quote.html'),

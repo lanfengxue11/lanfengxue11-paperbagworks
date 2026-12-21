@@ -673,7 +673,7 @@ def render_html_page(sc):
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="{home_link}#applications">Applications</a>
+      <a href="/factory.html">Factory</a>
       <a href="../products.html" style="color:var(--eco); font-weight:800;">Products</a>
       <a href="../size-options.html">Custom Options</a>
       <a href="{home_link}#process">Blog</a>
@@ -1403,7 +1403,7 @@ def render_products_hub_html():
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="./index.html#applications">Applications</a>
+      <a href="/factory.html">Factory</a>
       <a href="./products.html" class="active" style="color:var(--eco); font-weight:800;">Products</a>
       <a href="./size-options.html">Custom Options</a>
       <a href="./index.html#process">Our Process</a>

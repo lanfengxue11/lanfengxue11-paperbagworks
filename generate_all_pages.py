@@ -1146,7 +1146,7 @@ def generate_signature_pdp_html(prod):
     </a>
 
     <nav class="main-nav">
-      <a href="/#applications">Applications</a>
+      <a href="/factory.html">Factory</a>
       <a href="/products.html" class="active">Products</a>
       
       <!-- Custom Options Dropdown -->
@@ -1487,7 +1487,7 @@ def generate_scenario_pdp_html(sc):
     </a>
 
     <nav class="main-nav">
-      <a href="/#applications">Applications</a>
+      <a href="/factory.html">Factory</a>
       <a href="/products.html" class="active">Products</a>
       
       <!-- Custom Options Dropdown -->
@@ -1955,7 +1955,7 @@ def generate_products_hub_html():
     </a>
 
     <nav class="main-nav">
-      <a href="./index.html#applications">Applications</a>
+      <a href="/factory.html">Factory</a>
       <a href="./products.html" class="active">Products</a>
       
       <!-- Custom Options Dropdown -->

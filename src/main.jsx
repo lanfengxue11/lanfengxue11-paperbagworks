@@ -27,10 +27,12 @@ import finStock from './assets/images/finishes/custom-color-stock.webp';
 import finHandles from './assets/images/finishes/cotton-ribbon-handles.webp';
 import finLower from './assets/images/finishes/lower-impact-materials.webp';
 import './styles.css';
+import FactoryPage from './FactoryPage';
+import ContactPanel, { quoteLink } from './ContactPanel';
 
 // Configurable Navigation Items
 export const NAV_ITEMS = [
-  { label: 'Applications', href: '#applications' },
+  { label: 'Factory', href: '/factory.html' },
   { label: 'Products', href: '/products.html' },
   { 
     label: 'Custom Options', 
@@ -199,7 +201,7 @@ const faqs = [
   ['Can I request a sample kit before placing a bulk order?', 'Yes. We send curated paper swatch books and finish sample kits so you can feel the exact paper grammage, handle webbing and foil stamping quality before committing.']
 ];
 
-export function App() {
+export function App({ isFactory = false }) {
   const [currentView, setCurrentView] = useState('home'); // 'home', 'products-hub', or scenario id
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
@@ -221,6 +223,14 @@ export function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }, 50);
+  };
+
+  const homeLink = hash => isFactory ? { href: '/' + hash } : {
+    href: hash,
+    onClick: event => {
+      event.preventDefault();
+      navigateToHomeSection(hash);
+    },
   };
 
   const handleOpenScenario = (scenarioId) => {
@@ -252,11 +262,7 @@ export function App() {
       <header className="topbar">
         <a 
           className="brand" 
-          href="#top" 
-          onClick={(e) => {
-            e.preventDefault();
-            navigateToHomeSection('#top');
-          }} 
+          {...homeLink('#top')}
           aria-label="Paper Bag Works home"
         >
           <img className="brand-icon" src={brandIcon} alt="Paper Bag Works" />
@@ -265,16 +271,7 @@ export function App() {
 
         {/* Desktop Nav */}
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-          {/* Applications */}
-          <a 
-            href="#applications" 
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToHomeSection('#applications');
-            }}
-          >
-            Applications
-          </a>
+          <a href="/factory.html" aria-current={isFactory ? 'page' : undefined} onClick={closeMenu}>Factory</a>
 
           {/* Products (Direct Click to Products Hub - No Dropdown) */}
           <a 
@@ -320,11 +317,7 @@ export function App() {
 
           {/* FAQ */}
           <a 
-            href="#faq" 
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToHomeSection('#faq');
-            }}
+            {...homeLink('#faq')}
           >
             FAQ
           </a>
@@ -352,7 +345,9 @@ export function App() {
       </header>
 
       {/* Main Content Area */}
-      {currentView === 'products-hub' ? (
+      {isFactory ? (
+        <FactoryPage />
+      ) : currentView === 'products-hub' ? (
         <ProductsHubPage 
           onBackToHome={() => navigateToHomeSection('#top')}
           onSelectScenario={handleOpenScenario}
@@ -728,7 +723,7 @@ export function App() {
       <footer className="footer">
         <div className="footer-grid">
           <div className="footer-brand">
-            <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#top'); }}>
+            <a className="brand" {...homeLink('#top')}>
               <img className="brand-icon" src={brandIcon} alt="Paper Bag Works" />
               <span><strong>PAPER</strong><em>BAG WORKS</em><small>Custom Paper Packaging</small></span>
             </a>
@@ -742,18 +737,19 @@ export function App() {
             <h4>Product Collections</h4>
             <div className="footer-links">
               <a href="/products.html">All 9 Product Scenarios</a>
-              <a href="#products" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#products'); }}>8 Signature Retail Bags</a>
+              <a {...homeLink('#products')}>8 Signature Retail Bags</a>
               <a href="/size-options.html">38 Ready Die Sizes Catalog</a>
-              <a href="#materials" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#materials'); }}>Paper &amp; Finish Options</a>
+              <a {...homeLink('#materials')}>Paper &amp; Finish Options</a>
             </div>
           </div>
           <div>
             <h4>Factory &amp; Compliance</h4>
             <div className="footer-links">
-              <a href="#process" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#process'); }}>Manufacturing Workflow</a>
-              <a href="#facility" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#facility'); }}>Heidelberg Press Facility</a>
-              <a href="#faq" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#faq'); }}>FAQ &amp; MOQs</a>
-              <a href="#quote" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#quote'); }}>Request Sample Kit</a>
+              <a href="/factory.html">Factory Tour</a>
+              <a {...homeLink('#process')}>Manufacturing Workflow</a>
+              <a {...homeLink('#facility')}>Heidelberg Press Facility</a>
+              <a {...homeLink('#faq')}>FAQ &amp; MOQs</a>
+              <a {...(isFactory ? quoteLink : homeLink('#quote'))}>Request Sample Kit</a>
             </div>
           </div>
           <div>
@@ -778,7 +774,7 @@ export function App() {
       </footer>
 
       {/* Floating Paper Bag Widget */}
-      <div 
+      {isFactory ? <ContactPanel /> : <div
         className={`floating-bag-widget ${bagMenuOpen ? 'is-active' : ''}`}
         onMouseEnter={() => setBagMenuOpen(true)}
         onMouseLeave={() => setBagMenuOpen(false)}
@@ -851,13 +847,14 @@ export function App() {
             </a>
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }
 
 const rootElement = typeof document !== 'undefined' ? document.getElementById('root') : null;
 if (rootElement) {
-  if (rootElement.hasChildNodes()) hydrateRoot(rootElement, <App />);
-  else createRoot(rootElement).render(<App />);
+  const app = <App isFactory={document.body.dataset.page === 'factory'} />;
+  if (rootElement.hasChildNodes()) hydrateRoot(rootElement, app);
+  else createRoot(rootElement).render(app);
 }

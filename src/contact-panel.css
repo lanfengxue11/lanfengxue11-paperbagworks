@@ -1,0 +1,33 @@
+.pbw-contact { --edge: clamp(16px, 2vw, 32px); }
+.pbw-contact.floating { position: fixed; z-index: 26; right: var(--edge); bottom: calc(var(--edge) + env(safe-area-inset-bottom)); }
+.pbw-contact button { cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center; }
+.pbw-help { gap: 9px; background: var(--eco); color: white; border-radius: 30px; min-height: 52px; padding: 0 20px; font-size: 14px; font-weight: 700; box-shadow: 0 5px 22px #0f2b1b33, 0 0 0 2px #ffffffeb; }
+.pbw-help:hover { background: var(--eco-hover); }
+.pbw-contact.in-header .pbw-help { min-height: 40px; font-size: 13px; padding: 0 16px; border-radius: 7px; box-shadow: none; }
+#factory-contact {
+  position: fixed; inset: auto var(--edge) calc(68px + var(--edge) + env(safe-area-inset-bottom)) auto;
+  width: min(334px, calc(100vw - 2 * var(--edge))); max-height: calc(100dvh - 130px);
+  overflow-y: auto; overscroll-behavior: contain; padding: 0; margin: 0; border: 0;
+  background: white; color: var(--ink); border-radius: 17px; box-shadow: 0 12px 52px #0f241d36, 0 0 0 1px #153a2414;
+}
+.in-header #factory-contact { top: 74px; bottom: auto; right: max(var(--edge), (100vw - 1200px) / 2); max-height: calc(100dvh - 92px); }
+.pbw-contact-heading { display: flex; justify-content: space-between; align-items: center; padding: 22px; background: var(--dark-2); color: white; }
+.pbw-contact-heading small { color: #e7cc9c; letter-spacing: .17em; text-transform: uppercase; font-size: 10px; font-weight: 700; }
+.pbw-contact-heading h2 { margin: 5px 0 0; font-size: 22px; letter-spacing: -.035em; }
+.pbw-contact-heading button { background: #ffffff1c; width: 38px; height: 38px; border-radius: 50%; }
+.pbw-contact-heading button:hover { background: #ffffff36; }
+.pbw-contact-links { display: grid; padding: 10px 14px 16px; gap: 4px; }
+.pbw-contact-links > a:not(.button) { display: flex; align-items: center; gap: 13px; padding: 10px 8px; font-size: 14px; font-weight: 700; border-radius: 9px; }
+.pbw-contact-links > a:not(.button):hover { background: #f5f7f4; }
+.pbw-contact-links > a:not(.button) svg:first-child { background: var(--eco-tint); color: var(--eco); width: 40px; height: 40px; padding: 10px; border-radius: 12px; }
+.pbw-contact-links small { display: block; font-weight: 450; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.pbw-contact-links svg:last-child { margin-left: auto; width: 16px; }
+.pbw-contact-links a.button { font-size: 13px; padding: 14px; margin-top: 5px; letter-spacing: 0; }
+@media (max-width: 768px) {
+  .floating .pbw-help { width: 50px; min-height: 50px; padding: 0; }
+  .floating .pbw-help span { display: none; }
+  #factory-contact { max-height: calc(100dvh - 104px - env(safe-area-inset-bottom)); }
+}
+@media (max-width: 355px) {
+  .pbw-contact-links a.button { padding-inline: 8px; font-size: 12px; gap: 5px; }
+}

@@ -1,0 +1,55 @@
+.request-header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #e4e7e0; }
+.request-header > div, .request-layout { width: min(92%, 1200px); margin-inline: auto; }
+.request-header > div { height: 68px; display: flex; gap: 28px; align-items: center; }
+.request-header .brand { margin-right: auto; }
+.request-layout {
+  margin-block: clamp(24px, 4vw, 64px); display: grid; grid-template-columns: 38% minmax(0, 1fr);
+  border-radius: 20px; background: #fff; border: 1px solid #dfe5db; box-shadow: 0 15px 48px #1c3c2610;
+}
+.request-intro {
+  padding: clamp(28px, 3.2vw, 50px); border-radius: 19px 0 0 19px;
+  background: linear-gradient(#f1e9db 0%, transparent 35%) bottom / 100% 52% no-repeat,
+              #f1e9db url('/assets/images/hero-tri-color-v2.webp') 91% bottom / auto 52% no-repeat;
+  min-height: 620px;
+}
+.request-intro h1 { margin: 18px 0; font: 760 clamp(38px, 3.4vw, 54px)/1.04 var(--display); letter-spacing: -.052em; text-wrap: balance; }
+.request-intro h1 i { font: italic 400 1.06em var(--serif); color: var(--eco); letter-spacing: -.05em; white-space: nowrap; }
+.request-intro p { color: #3e5043; margin: 0; line-height: 1.65; font-size: 15px; }
+.request-reply { margin-top: 20px; display: flex; gap: 8px; align-items: center; color: var(--eco); font-size: 14px; font-weight: 650; }
+.request-reply svg { flex-shrink: 0; }
+.request-layout .quote-form { padding: clamp(26px, 3vw, 44px); align-content: center; }
+.request-layout .quote-form input, .request-layout .quote-form select, .request-layout .quote-form textarea { font-size: 14px; scroll-margin-top: 90px; }
+.request-layout textarea { resize: vertical; min-height: 90px; }
+.request-layout .quote-form label { font-size: 12px; }
+.request-layout .form-feedback { flex-wrap: wrap; }
+@media (min-width: 1001px) {
+  .request-layout textarea { min-height: 126px; }
+}
+@media (min-width: 1001px) and (max-width: 1170px) {
+  .request-intro { background-size: 100% 43%, auto 43%; }
+}
+@media (max-width: 1000px) {
+  .request-layout { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .request-intro { min-height: auto; padding: 26px; border-radius: 19px 19px 0 0; background: #f1e9db; }
+  .request-intro h1 { margin: 10px 0; }
+  .request-reply { margin-top: 14px; }
+}
+@media (max-width: 620px) {
+  .request-header > div { width: 90%; height: 62px; gap: 14px; }
+  .request-header .text-link { font-size: 12px; gap: 4px; }
+  .request-header .brand { gap: 6px; }
+  .request-header .brand strong, .request-header .brand em { font-size: 11px; }
+  .request-header .brand small { font-size: 7px; }
+  .request-header .pbw-help { padding: 0 10px; gap: 5px; }
+  .request-layout { margin: 0; width: 100%; border: 0; border-radius: 0; }
+  .request-intro { border-radius: 0; padding: 25px 5%; }
+  .request-intro h1 { font-size: clamp(30px, 8vw, 36px); }
+  .request-intro p { display: none; }
+  .request-reply { font-size: 13px; }
+  .request-layout .quote-form { padding: 26px 5%; }
+  .request-layout .form-row { grid-template-columns: minmax(0,1fr); }
+  .request-layout .quote-form input, .request-layout .quote-form textarea, .request-layout .quote-form select { font-size: 16px; }
+}
+@media (max-width: 400px) {
+  .request-header .pbw-help span { display: none; }
+}
