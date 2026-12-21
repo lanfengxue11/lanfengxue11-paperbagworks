@@ -11,7 +11,7 @@ const brandIcon = '/assets/images/paper-bag-works-icon.svg';
 import appV2 from './assets/images/industry-applications-v2.webp';
 import processWorkflow from './assets/images/custom-manufacturing-process.webp';
 import craftShowcase from './assets/images/craftsmanship-atelier-showcase.webp';
-import matCaseStudy from './assets/images/materials-case-study.webp';
+import paperComparison from './assets/images/paper-comparison.webp';
 import p01 from './assets/images/products/product-01-bakery-takeaway.webp';
 import p02 from './assets/images/products/product-02-earthside-kraft-tote.webp';
 import p03 from './assets/images/products/product-03-die-cut-kraft-bag.webp';
@@ -531,22 +531,24 @@ export function App({ isFactory = false }) {
                 </article>
               ))}
             </div>
-            <div className="case-study">
-              <div className="case-study-image">
-                <img src={matCaseStudy} alt="Three premium custom paper bag case studies in ivory, forest green and midnight navy" loading="lazy" decoding="async" />
-                <div className="case-study-labels">
-                  <span>IVORY / COTTON HANDLE</span>
-                  <span>FOREST / MATTE STOCK</span>
-                  <span>NAVY / FOIL DETAIL</span>
-                </div>
+            <section className="paper-guide" aria-labelledby="paper-title">
+              <figure className="paper-photo">
+                <img src={paperComparison} loading="lazy" decoding="async" width="1536" height="1024" alt="A rigid white card bag with black ribbon handles beside brown and white kraft bags with twisted paper handles." />
+                <figcaption>
+                  <strong>White Cardstock<small>Smooth &amp; structured</small></strong>
+                  <strong>Brown Kraft<small>Warm &amp; natural</small></strong>
+                  <strong>White Kraft<small>Matte &amp; textured</small></strong>
+                </figcaption>
+              </figure>
+              <div className="paper-copy">
+                <span>Paper guide</span>
+                <h3 id="paper-title">Which paper <br /><i>fits your bag?</i></h3>
+                <p>White cardstock holds a crisp shape. Brown kraft shows off its natural fibers. White kraft keeps that texture on a clean, white surface.</p>
+                <a href="https://www.paperbagworks.com/size-options" target="_blank" rel="noopener noreferrer" aria-label="View size options (opens in a new tab)">View size options
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
               </div>
-              <div className="case-study-copy">
-                <span className="eyebrow">CASE STUDY</span>
-                <h3>Material choices<br /><i>people remember.</i></h3>
-                <p>Three directions, one brief: make the bag feel like the brand before anyone opens it.</p>
-                <a className="text-link" href="#quote">Build your material direction <MoveRight size={18} /></a>
-              </div>
-            </div>
+            </section>
             <div className="material-callout">
               <div>
                 <span className="eyebrow">SAMPLE KIT</span>
