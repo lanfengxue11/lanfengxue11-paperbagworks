@@ -521,7 +521,9 @@ export function App({ isFactory = false }) {
             <div className="material-grid">
               {materials.map((material) => (
                 <article className="material-card" key={material.title}>
-                  <img className="material-card-image" src={material.image} alt={`${material.title} paper bag finish example`} loading="lazy" decoding="async" />
+                  <a href="/paper-bag-selection" aria-label={`Explore ${material.title} in Paper Bag Selection`} style={{ display: 'block', outlineOffset: '-3px' }}>
+                    <img className="material-card-image" src={material.image} alt={`${material.title} paper bag finish example`} loading="lazy" decoding="async" />
+                  </a>
                   <div className="material-card-content">
                     <span className="material-icon">{material.icon}</span>
                     <h3>{material.title}</h3>
