@@ -1,3 +1,4 @@
+import HomeBanner from './HomeBanner';
 import QuoteForm from './QuoteForm';
 import React, { useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
@@ -367,37 +368,7 @@ export function App() {
       ) : (
         <main id="main">
           {/* Hero Section */}
-          <section className="hero" id="top">
-            <div className="hero-image" aria-hidden="true"><img className="hero-photo" src="/assets/images/hero-tri-color-v2.webp" alt="" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /><div className="hero-photo-overlay" /></div>
-            <div className="hero-overlay" aria-hidden="true" />
-            <div className="hero-content section-pad">
-              <div className="eyebrow"><Sparkles size={14} /> Custom paper bag manufacturing · Paper Bag Works</div>
-              <h1>Custom paper bags.<br /><span>Made for your brand.</span></h1>
-              <p className="hero-copy">Custom printed paper bags for retail, bakery and gifting. Choose paper, handles and finishes for branded paper bags with your logo, then request samples and a wholesale quote.</p>
-              <ul className="hero-points">
-                <li><CircleCheck size={17} /> Free structural advice and digital mockups</li>
-                <li><CircleCheck size={17} /> Paper, handles and finishes in one place</li>
-              </ul>
-              <div className="hero-actions">
-                <a className="button primary" href="#quote" onClick={(e) => { e.preventDefault(); navigateToHomeSection('#quote'); }}>Start a project <ArrowUpRight size={18} /></a>
-                <a 
-                  className="button button-whatsapp" 
-                  href="https://wa.me/8613760699327?text=Hello%20Paper%20Bag%20Works%2C%20I%20would%20like%20to%20inquire%20about%20custom%20paper%20bag%20production." 
-                  target="_blank" 
-                  rel="noreferrer"
-                  aria-label="Chat on WhatsApp"
-                >
-                  <MessageCircle size={18} /> WhatsApp <ArrowUpRight size={16} />
-                </a>
-              </div>
-              <div className="hero-pills" aria-label="Service highlights">
-                <div><strong>100+</strong><span>Low MOQ options</span></div>
-                <div><strong>HD PRINT</strong><span>Full color HD printing</span></div>
-                <div><strong>5 DAYS</strong><span>Fast production lead time</span></div>
-                <div><strong>PREMIUM</strong><span>Superior quality grade</span></div>
-              </div>
-            </div>
-          </section>
+          <HomeBanner onQuote={() => navigateToHomeSection('#quote')} />
 
           {/* Trust Strip */}
           <section className="trust-strip section-pad" id="intro">
