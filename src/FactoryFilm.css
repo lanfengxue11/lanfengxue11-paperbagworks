@@ -35,7 +35,7 @@
   box-shadow:0 1px 0 #19352013;
 }
 .factory-film img, .factory-film::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.factory-film img { z-index:-2; filter:saturate(.78); transition:transform .5s; }
+.factory-film img { z-index:-2; object-position:48% 50%; transition:transform .5s; }
 .factory-film::before {
   content:'';
   z-index:-1;

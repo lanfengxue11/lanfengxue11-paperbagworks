@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import './FactoryFilm.css';
 
-const poster = '/assets/video/inside-our-factory.webp';
+const poster = '/assets/video/print-inspection.webp';
 const source = '/assets/video/inside-our-factory.mp4';
 
 export default function FactoryFilm() {
@@ -27,7 +27,7 @@ export default function FactoryFilm() {
     <>
       <button type="button" className="factory-film" aria-label="Play Inside our factory, 40 seconds"
         aria-haspopup="dialog" onClick={open}>
-        <img src={poster} alt="" width="1200" height="675" loading="lazy" decoding="async" />
+        <img src={poster} alt="" width="1812" height="868" loading="lazy" decoding="async" />
         <span className="film-footer">
           <span className="play">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.3a1.7 1.7 0 0 1 2.56-1.47l13.05 7.7a1.7 1.7 0 0 1 0 2.94l-13.05 7.7A1.7 1.7 0 0 1 5 19.7Z" /></svg>
