@@ -1,4 +1,5 @@
 import HomeBanner from './HomeBanner';
+import FactoryFilm from './FactoryFilm';
 import QuoteForm from './QuoteForm';
 import React, { useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
@@ -369,6 +370,7 @@ export function App({ isFactory = false }) {
           <section className="trust-strip section-pad" id="intro">
             <div className="section-heading compact-heading"><span className="eyebrow">FROM PAPER TO PRODUCT</span><h2>Make a bag that<br /><i>represents you.</i></h2></div>
             <p className="trust-copy">We treat packaging as part of the brand experience. From paper weight and fold proportions to the feel of the handle, every detail is designed around the impression you want to leave.</p>
+            <FactoryFilm />
             <div className="stats-grid">
               <div className="stat-card">
                 <div className="stat-icon-wrapper">
