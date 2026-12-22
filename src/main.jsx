@@ -420,14 +420,14 @@ export function App({ isFactory = false }) {
             <div className="section-heading">
               <span className="eyebrow">TAILORED INDUSTRY SOLUTIONS</span>
               <h2>Designed for your industry,<br /><i>crafted for daily life.</i></h2>
-              <p>Explore our 9 dedicated product sub-pages below. Click any scenario on the visual grid to inspect real factory dielines, recommended paper substrates, and technical specifications.</p>
+              <p>Explore paper bag options by industry. Click any scenario on the visual grid to inspect real factory dielines, recommended paper substrates, and technical specifications.</p>
             </div>
 
             {/* Visual 9-Grid Banner with 9 Clickable Scenario Hyperlinks */}
             <div className="applications-banner-wrapper interactive-grid-banner">
               <img 
                 src={appV2} 
-                alt="9 Custom Paper Bag Industry Application Scenarios: Bakery, Food & Beverage, Pharmacy, E-commerce, Gift, Fashion, Corporate, Cosmetics, Jewelry & Boutique" 
+                alt="Custom Paper Bag Industry Application Scenarios: Bakery, Food & Beverage, Pharmacy, E-commerce, Gift, Fashion, Corporate, Cosmetics, Jewelry & Boutique" 
                 className="applications-grid-img"
                 loading="lazy"
                 decoding="async"
@@ -451,12 +451,12 @@ export function App({ isFactory = false }) {
             </div>
           </section>
 
-          {/* Products Grid (8 Signature Product Categories) */}
+          {/* Featured Products Grid */}
           <section className="section-pad dark-section" id="products">
             <div className="section-heading">
               <span className="eyebrow">CUSTOM PACKAGING COLLECTION</span>
               <h2>Custom paper bags,<br /><i>tailored to your brand.</i></h2>
-              <p>Explore our 8 signature paper bag categories — from eco-friendly food takeaway and organic lifestyle totes to luxury hot foil boutique shopping bags.</p>
+              <p>Discover our featured custom paper bags, from everyday kraft shopping bags to premium gift packaging with custom printing and luxury finishes.</p>
             </div>
             <div className="product-grid">
               {products.map((product) => (
@@ -744,8 +744,8 @@ export function App({ isFactory = false }) {
           <div>
             <h4>Product Collections</h4>
             <div className="footer-links">
-              <a href="/products.html">All 9 Product Scenarios</a>
-              <a {...homeLink('#products')}>8 Signature Retail Bags</a>
+              <a href="/products.html">All Paper Bags</a>
+              <a {...homeLink('#products')}>Featured Paper Bags</a>
               <a href="/size-options.html">38 Ready Die Sizes Catalog</a>
               <a {...homeLink('#materials')}>Paper &amp; Finish Options</a>
             </div>

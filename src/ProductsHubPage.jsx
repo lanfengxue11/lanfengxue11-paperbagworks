@@ -136,8 +136,8 @@ const SIGNATURE_PRODUCTS = [
   }
 ];
 
-// Unified 17 Products (8 Signature + 9 Scenarios)
-const ALL_17_PRODUCTS = [
+// Featured products and application scenarios
+const HUB_PRODUCTS = [
   ...SIGNATURE_PRODUCTS,
   ...SCENARIO_PAGES.map((sc) => {
     let catSlug = 'retail-fashion';
@@ -185,13 +185,13 @@ const ALL_17_PRODUCTS = [
 ];
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Products (17)', filter: () => true },
-  { id: 'signature', label: 'Signature Products (8)', filter: (p) => p.type === 'signature' },
-  { id: 'bakery-food', label: 'Bakery & Food (3)', filter: (p) => p.categorySlug === 'bakery-food' },
-  { id: 'retail-fashion', label: 'Retail & Fashion (3)', filter: (p) => p.categorySlug === 'retail-fashion' },
-  { id: 'beauty-wellness', label: 'Beauty & Wellness (3)', filter: (p) => p.categorySlug === 'beauty-wellness' },
-  { id: 'luxury-jewelry', label: 'Luxury & Jewelry (3)', filter: (p) => p.categorySlug === 'luxury-jewelry' },
-  { id: 'corporate', label: 'Corporate & Holiday (2)', filter: (p) => p.categorySlug === 'corporate' }
+  { id: 'all', label: 'All Products', filter: () => true },
+  { id: 'signature', label: 'Signature Products', filter: (p) => p.type === 'signature' },
+  { id: 'bakery-food', label: 'Bakery & Food', filter: (p) => p.categorySlug === 'bakery-food' },
+  { id: 'retail-fashion', label: 'Retail & Fashion', filter: (p) => p.categorySlug === 'retail-fashion' },
+  { id: 'beauty-wellness', label: 'Beauty & Wellness', filter: (p) => p.categorySlug === 'beauty-wellness' },
+  { id: 'luxury-jewelry', label: 'Luxury & Jewelry', filter: (p) => p.categorySlug === 'luxury-jewelry' },
+  { id: 'corporate', label: 'Corporate & Holiday', filter: (p) => p.categorySlug === 'corporate' }
 ];
 
 export default function ProductsHubPage({ onBackToHome, onSelectScenario, onOpenQuoteWithTag }) {
@@ -200,7 +200,7 @@ export default function ProductsHubPage({ onBackToHome, onSelectScenario, onOpen
 
   const currentCategory = CATEGORIES.find(c => c.id === activeTab) || CATEGORIES[0];
 
-  const filteredProducts = ALL_17_PRODUCTS.filter(prod => {
+  const filteredProducts = HUB_PRODUCTS.filter(prod => {
     const matchesCategory = currentCategory.filter(prod);
     const matchesSearch = !searchQuery || 
       prod.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -228,7 +228,7 @@ export default function ProductsHubPage({ onBackToHome, onSelectScenario, onOpen
               Home
             </button>
             <span className="breadcrumb-sep">/</span>
-            <span className="breadcrumb-current">Products Collection (17 Specialized Items)</span>
+            <span className="breadcrumb-current">Products Collection</span>
           </div>
           <button type="button" onClick={onBackToHome} className="back-to-home-btn">
             <ArrowLeft size={16} /> Back to Homepage
@@ -241,11 +241,11 @@ export default function ProductsHubPage({ onBackToHome, onSelectScenario, onOpen
         <div className="scenario-container">
           <div className="hub-hero-content">
             <div className="scenario-tag-badge">
-              <PackageCheck size={14} /> DIRECT MANUFACTURER · 17 SPECIALIZED COMMERCIAL PRODUCTS
+              <PackageCheck size={14} /> DIRECT MANUFACTURER · FULL PRODUCT CATALOG
             </div>
             <h1 className="hub-hero-title">Custom Paper Packaging Collection</h1>
             <p className="hub-hero-sub">
-              Explore our comprehensive range of 17 specialized commercial paper bag solutions. Engineered with precision laser die-cut tooling, certified food-safe &amp; sustainable virgin substrates, and master artisan finishing — delivered at direct B2B wholesale export pricing.
+              Explore our full collection of custom paper bags for retail, fashion, beauty, food, gifting and corporate packaging. Compare materials, sizes, handles and printing options to find the right packaging solution for your brand.
             </p>
 
             {/* Quick Value Proof Pills */}
@@ -284,7 +284,7 @@ export default function ProductsHubPage({ onBackToHome, onSelectScenario, onOpen
                   className={`hub-tab-btn ${activeTab === cat.id ? 'is-active' : ''}`}
                   onClick={() => setActiveTab(cat.id)}
                 >
-                  {cat.label}
+                  {cat.label} ({HUB_PRODUCTS.filter(cat.filter).length})
                 </button>
               ))}
             </div>
@@ -309,14 +309,14 @@ export default function ProductsHubPage({ onBackToHome, onSelectScenario, onOpen
         </div>
       </section>
 
-      {/* 4. 17 Comprehensive Product Cards (5-Column Grid) */}
+      {/* 4. Product Cards (5-Column Grid) */}
       <section className="hub-products-grid-section">
         <div className="scenario-container">
           {filteredProducts.length === 0 ? (
             <div className="hub-empty-state">
               <p>No products found matching "{searchQuery}".</p>
               <button type="button" onClick={() => { setActiveTab('all'); setSearchQuery(''); }} className="btn-primary-action">
-                View All 17 Products
+                View All Products
               </button>
             </div>
           ) : (

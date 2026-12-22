@@ -1,5 +1,12 @@
 const tabs=[...document.querySelectorAll('.hub-tab-btn[data-filter]')];
 const cards=[...document.querySelectorAll('#productsGrid .hub-card-item')];
+// Use the same category and type rules for totals and filtered results.
+const inGroup=(card,filter)=>filter==='all'||filter===card.dataset.category||filter===card.dataset.type;
+for(const tab of tabs){
+ const label=tab.textContent.replace(/\s*\(\d+\)\s*$/,'').trim();
+ const total=cards.filter(card=>inGroup(card,tab.dataset.filter)).length;
+ tab.textContent=label+' ('+total+')';
+}
 const input=document.querySelector('#searchInput'),empty=document.querySelector('#empty');
 const params=new URLSearchParams(location.search);
 let category=tabs.some(t=>t.dataset.filter===params.get('filter'))?params.get('filter'):'all';
@@ -16,7 +23,7 @@ function update(change=false){
  const stuck=section.getBoundingClientRect().top<=69;
  let count=0;
  cards.forEach((card,i)=>{
-  const match=(category==='all'||category===card.dataset.category||category===card.dataset.type)&&words.every(w=>keywords[i].includes(w));
+  const match=inGroup(card,category)&&words.every(w=>keywords[i].includes(w));
   card.style.display=match?'flex':'none';
   if(match)count++;
   card.querySelector('.hub-btn-view').href='/products/'+card.id+suffix;
