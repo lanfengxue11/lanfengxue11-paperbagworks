@@ -1,0 +1,50 @@
+/* Square, edge-to-edge list and related product photos. */
+.hub-card-media {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: #eeeae2;
+}
+.hub-card-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  object-fit: cover;
+}
+.hub-card-item:hover .hub-card-img { transform: none; }
+.photo-frame {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+.photo-frame .hub-card-img { width: var(--width); left: var(--gap); }
+.photo-frame::before, .photo-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: var(--width);
+  height: 100%;
+  background: var(--photo) center var(--focus) / 100% auto no-repeat;
+  transform: scaleX(var(--scale));
+}
+.photo-frame::before {
+  left: 0;
+  transform-origin: left;
+  clip-path: inset(0 calc(100% - var(--edge)) 0 0);
+}
+.photo-frame::after {
+  right: 0;
+  transform-origin: right;
+  clip-path: inset(0 0 0 calc(100% - var(--edge)));
+}
+.visual-card img, .mainpic > img, .thumbs img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #eeeae2;
+}

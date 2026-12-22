@@ -1,0 +1,14 @@
+.topbar{padding-inline:max(5%,(100vw - 1520px)/2)}
+.main-nav .active{color:#245e41;box-shadow:0 2px #245e41;padding-block:7px}
+.main-nav .nav-quote{background:#21563a;color:white}
+.nav-dropdown:focus-within .dropdown-menu{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(-50%)}
+.menu{display:none}
+@media(max-width:970px){
+.menu{display:block;background:none;border:0;font-size:24px;color:var(--eco);padding:6px;cursor:pointer}
+.topbar .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;align-items:flex-start;padding:20px 5% 28px;box-shadow:0 12px 22px #14251b18;gap:19px;flex-direction:column}
+.topbar .main-nav.open{display:flex}
+.main-nav .nav-dropdown{display:block}
+.main-nav .nav-dropdown-trigger span+span,.dropdown-header-label{display:none}
+.main-nav .nav-dropdown .dropdown-menu{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;pointer-events:auto;min-width:0;border:none;padding:4px}
+.dropdown-menu .dropdown-item{display:flex;font-size:11px}
+}
