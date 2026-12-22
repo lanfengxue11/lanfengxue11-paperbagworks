@@ -25,7 +25,7 @@ export default function CompanyProfile() {
           <article>
             <img className="profile-scene" src="/assets/images/factory-tour/company-packing.webp" alt="A small batch of paper bags being placed in a carton" width="1024" height="510" loading="lazy" decoding="async" />
             <h3><PackageCheck size={23} strokeWidth={1.6} aria-hidden="true" />Small orders &amp; delivery</h3>
-            <p>Our key strength lies in small-batch customization and fast delivery. We support custom orders from <strong>50 pieces</strong>, and qualifying orders can be delivered in as fast as <strong>72 hours</strong>. This helps customers reduce inventory pressure, shorten lead times, and purchase paper bags in a more flexible and cost-effective way. By combining digital printing and traditional offset printing, we strive to balance print quality, delivery speed, and cost for our customers.</p>
+            <p>Our key strength lies in small-batch customization and fast delivery. We support custom orders from <strong>100 pieces</strong>, and qualifying orders can be delivered in as fast as <strong>72 hours</strong>. This helps customers reduce inventory pressure, shorten lead times, and purchase paper bags in a more flexible and cost-effective way. By combining digital printing and traditional offset printing, we strive to balance print quality, delivery speed, and cost for our customers.</p>
           </article>
           <article>
             <img className="profile-scene" src="/assets/images/factory-tour/company-service.webp" alt="A consultant and a customer reviewing paper bag samples" width="1024" height="510" loading="lazy" decoding="async" />
@@ -43,7 +43,7 @@ const advantages = [
   'Focused on paper bag printing and customization',
   'Supports digital printing and traditional offset printing',
   'Material options include kraft paper and white card paper',
-  'Custom orders from 50 pieces, ideal for small-batch needs',
+  'Custom orders from 100 pieces, ideal for small-batch needs',
   'Qualifying orders can be delivered in as fast as 72 hours',
   'Flexible order quantities and responsive service for cost-effective solutions',
 ];
