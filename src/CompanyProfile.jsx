@@ -10,7 +10,7 @@ export default function CompanyProfile() {
           <div>
             <span className="eyebrow">Our company</span>
             <h2 id="company-title">Made in <i>Guangzhou</i></h2>
-            <a className="text-link" href="https://wa.me/8613760699327?text=Hello%20Paper%20Bag%20Works%2C%20can%20I%20order%2050%20custom%20paper%20bags%3F" target="_blank" rel="noreferrer">
+            <a className="text-link" href="https://wa.me/8613760699327?text=Hello%20Paper%20Bag%20Works%2C%20can%20I%20order%20500%20custom%20paper%20bags%3F" target="_blank" rel="noreferrer">
               Ask about a small order <ArrowUpRight size={16} />
             </a>
           </div>
