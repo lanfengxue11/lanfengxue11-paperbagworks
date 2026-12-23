@@ -827,7 +827,7 @@ FLOATING_WIDGET_HTML = """
             <span>+86 137 6069 9327</span>
           </div>
         </a>
-        <a class="popover-action quote-action" href="../index.html#quote">
+        <a class="popover-action quote-action" href="/request-a-quote">
           <div class="action-info">
             <strong>Instant Project RFQ Form</strong>
             <span>Online specification &amp; mockup</span>
@@ -1170,7 +1170,7 @@ def generate_signature_pdp_html(prod):
 
       <a href="/blog.html">Blog</a>
       <a href="/#faq">FAQ</a>
-      <a href="/#quote" class="nav-quote">Get a Quote &rarr;</a>
+      <a href="/request-a-quote" class="nav-quote">Get a Quote &rarr;</a>
     </nav>
   </header>
 
@@ -1382,7 +1382,7 @@ def generate_signature_pdp_html(prod):
             <li><a href="../products.html">Products Hub</a></li>
             <li><a href="../size-options.html">Size Options &amp; Dielines</a></li>
             <li><a href="../paper-bag-selection.html">Paper Bag Selection</a></li>
-            <li><a href="../index.html#quote">Request a Quote</a></li>
+            <li><a href="/request-a-quote">Request a Quote</a></li>
           </ul>
         </div>
         <div>
@@ -1511,7 +1511,7 @@ def generate_scenario_pdp_html(sc):
 
       <a href="/blog.html">Blog</a>
       <a href="/#faq">FAQ</a>
-      <a href="/#quote" class="nav-quote">Get a Quote &rarr;</a>
+      <a href="/request-a-quote" class="nav-quote">Get a Quote &rarr;</a>
     </nav>
   </header>
 
@@ -1684,7 +1684,7 @@ def generate_scenario_pdp_html(sc):
             <li><a href="../products.html">Products Hub</a></li>
             <li><a href="../size-options.html">Size Options &amp; Dielines</a></li>
             <li><a href="../paper-bag-selection.html">Paper Bag Selection</a></li>
-            <li><a href="../index.html#quote">Request a Quote</a></li>
+            <li><a href="/request-a-quote">Request a Quote</a></li>
           </ul>
         </div>
         <div>
@@ -1979,7 +1979,7 @@ def generate_products_hub_html():
 
       <a href="/blog.html">Blog</a>
       <a href="./index.html#faq">FAQ</a>
-      <a href="./index.html#quote" class="nav-quote">Get a Quote &rarr;</a>
+      <a href="/request-a-quote" class="nav-quote">Get a Quote &rarr;</a>
     </nav>
   </header>
 
@@ -2083,7 +2083,7 @@ def generate_products_hub_html():
             <li><a href="./products.html">Products Hub</a></li>
             <li><a href="./size-options.html">Size Options &amp; Dielines</a></li>
             <li><a href="./paper-bag-selection.html">Paper Bag Selection</a></li>
-            <li><a href="./index.html#quote">Request a Quote</a></li>
+            <li><a href="/request-a-quote">Request a Quote</a></li>
           </ul>
         </div>
         <div>
