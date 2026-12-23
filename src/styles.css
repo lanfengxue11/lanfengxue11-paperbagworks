@@ -233,8 +233,24 @@ h2 i, .quote-intro h2 i, .faq-intro h2 i, .factory-copy h2 i { color: var(--eco)
 .product-card p { min-height: 64px; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; flex: 1; }
 .spec-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 16px 0; padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .spec-row span { color: var(--muted); font-size: 9.5px; line-height: 1.35; font-weight: 700; text-align: center; }
-.card-link { display: flex; align-items: center; justify-content: space-between; color: var(--eco); font-size: 12px; font-weight: 700; transition: color var(--ease); margin-top: auto; padding-top: 4px; }
-.card-link:hover { color: var(--eco-hover); }
+#products .product-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 6px; container-type: inline-size; }
+#products .product-actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 8px 4px; border-radius: 6px; border: 1px solid var(--eco);
+  font-size: 13px; font-weight: 700; line-height: 1.25; white-space: nowrap;
+  transition: background-color var(--ease), color var(--ease);
+}
+#products .product-whatsapp { color: #fff; background: var(--eco); }
+#products .product-whatsapp:hover { background: var(--eco-hover); }
+#products .product-quote { color: var(--eco); background: #fff; }
+#products .product-quote:hover { background: var(--eco-tint); }
+#products .product-actions a:focus-visible { outline: 3px solid var(--eco); outline-offset: 2px; }
+@container (max-width: 245px) {
+  #products .product-actions a { gap: 4px; font-size: 12px; }
+}
+@container (max-width: 215px) {
+  #products .product-actions svg { display: none; }
+}
 
 .materials-section { padding-top: 60px; padding-bottom: 64px; background: #ffffff; color: var(--ink); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .materials-section .section-heading h2 { color: var(--ink); }

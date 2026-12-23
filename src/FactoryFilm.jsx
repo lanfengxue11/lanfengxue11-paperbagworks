@@ -44,7 +44,7 @@ export default function FactoryFilm() {
           </svg>
         </button>
         <video ref={player} controls playsInline preload="none" aria-label="Paper bag production line">
-          <a href={source}>Watch the factory video</a>
+          <a href={source} target="_blank" rel="noopener noreferrer">Watch the factory video</a>
         </video>
       </dialog>
     </>

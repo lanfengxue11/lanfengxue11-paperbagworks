@@ -7,6 +7,8 @@ import ContactPanel from './ContactPanel';
 import './quote-page.css';
 
 function QuotePage() {
+  const product = new URLSearchParams(window.location.search).get('product')?.trim();
+  const note = product && product.length <= 120 ? `Inquiring about: ${product}` : '';
   return (
     <>
       <header className="request-header">
@@ -26,7 +28,7 @@ function QuotePage() {
           <p>Tell us what you’re packing and how many bags you need. We’ll suggest paper, handles and finishes to suit your product.</p>
           <div className="request-reply"><Clock3 size={17} /> We’ll email you within 24 hours.</div>
         </div>
-        <QuoteForm />
+        <QuoteForm prefilledNote={note} />
       </main>
     </>
   );

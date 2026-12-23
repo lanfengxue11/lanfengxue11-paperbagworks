@@ -4,7 +4,7 @@ import FactoryFilm from './FactoryFilm';
 import QuoteForm from './QuoteForm';
 import React, { useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { ArrowLeft, ArrowUpRight, Check, ChevronDown, CircleCheck, Layers, Menu, MessageCircle, MoveRight, PackageCheck, Phone, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, ChevronDown, CircleCheck, FilePenLine, Layers, Menu, MessageCircle, MoveRight, PackageCheck, Phone, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react';
 import ShowcaseSections from './ShowcaseSections';
 import { SCENARIO_PAGES } from './scenarioData';
 import ScenarioPage from './ScenarioPage';
@@ -203,6 +203,24 @@ const faqs = [
   ['Can I request a sample kit before placing a bulk order?', 'Yes. We send curated paper swatch books and finish sample kits so you can feel the exact paper grammage, handle webbing and foil stamping quality before committing.']
 ];
 
+const newTab = { target: '_blank', rel: 'noopener noreferrer' };
+
+function ProductActions({ title }) {
+  const message = encodeURIComponent(`Hello Paper Bag Works, I would like to ask about the ${title}.`);
+  return (
+    <div className="product-actions">
+      <a className="product-whatsapp" href={`https://wa.me/8613760699327?text=${message}`} {...newTab}
+        aria-label={`WhatsApp about ${title} (opens in a new tab)`}>
+        <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+      </a>
+      <a className="product-quote" href={`/request-a-quote?product=${encodeURIComponent(title)}`} {...newTab}
+        aria-label={`Quick Quote for ${title} (opens in a new tab)`}>
+        <FilePenLine size={16} aria-hidden="true" /> Quick Quote
+      </a>
+    </div>
+  );
+}
+
 export function App({ isFactory = false }) {
   const [currentView, setCurrentView] = useState('home'); // 'home', 'products-hub', or scenario id
   const [menuOpen, setMenuOpen] = useState(false);
@@ -227,13 +245,8 @@ export function App({ isFactory = false }) {
     }, 50);
   };
 
-  const homeLink = hash => isFactory ? { href: '/' + hash } : {
-    href: hash,
-    onClick: event => {
-      event.preventDefault();
-      navigateToHomeSection(hash);
-    },
-  };
+  const homeTab = isFactory ? {} : newTab;
+  const homeLink = hash => ({ href: '/' + hash, ...homeTab });
 
   const handleOpenScenario = (scenarioId) => {
     setCurrentView(scenarioId);
@@ -273,11 +286,11 @@ export function App({ isFactory = false }) {
 
         {/* Desktop Nav */}
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-          <a href="/factory.html" aria-current={isFactory ? 'page' : undefined} onClick={closeMenu}>Factory</a>
+          <a {...homeTab} href="/factory.html" aria-current={isFactory ? 'page' : undefined} onClick={closeMenu}>Factory</a>
 
           {/* Products (Direct Click to Products Hub - No Dropdown) */}
           <a 
-            href="/products.html" 
+            {...homeTab} href="/products.html"
             className={currentView === 'products-hub' ? 'is-active' : ''}
           >
             Products
@@ -286,21 +299,21 @@ export function App({ isFactory = false }) {
           {/* Custom Options Dropdown */}
           <div className="nav-dropdown-wrapper">
             <a 
-              href="/paper-bag-selection.html" 
+              {...homeTab} href="/paper-bag-selection.html"
               className="nav-dropdown-trigger"
             >
               <span>Custom Options</span>
               <ChevronDown size={13} className="dropdown-caret" />
             </a>
             <div className="nav-dropdown-menu">
-              <a href="/paper-bag-selection.html" className="nav-dropdown-item" onClick={closeMenu}>
+              <a {...homeTab} href="/paper-bag-selection.html" className="nav-dropdown-item" onClick={closeMenu}>
                 <div className="nav-dropdown-item-header">
                   <span className="nav-dropdown-item-title">Paper Bag Selection</span>
                   <span className="nav-dropdown-item-tag">Overview</span>
                 </div>
                 <span className="nav-dropdown-item-sub">Curated Bag Styles, Handles &amp; Finishes</span>
               </a>
-              <a href="/size-options.html" className="nav-dropdown-item" onClick={closeMenu}>
+              <a {...homeTab} href="/size-options.html" className="nav-dropdown-item" onClick={closeMenu}>
                 <div className="nav-dropdown-item-header">
                   <span className="nav-dropdown-item-title">Size Options</span>
                   <span className="nav-dropdown-item-tag">38 Sizes</span>
@@ -312,7 +325,7 @@ export function App({ isFactory = false }) {
 
           {/* Blog */}
           <a 
-            href="/blog.html"
+            {...homeTab} href="/blog.html"
           >
             Blog
           </a>
@@ -365,7 +378,7 @@ export function App({ isFactory = false }) {
       ) : (
         <main id="main">
           {/* Hero Section */}
-          <HomeBanner onQuote={() => navigateToHomeSection('#quote')} />
+          <HomeBanner />
 
           {/* Trust Strip */}
           <section className="trust-strip section-pad" id="intro">
@@ -436,7 +449,8 @@ export function App({ isFactory = false }) {
                 {SCENARIO_PAGES.map((sc) => (
                   <a
                     key={sc.id}
-                    href={`/products/${sc.slug}.html`}
+                    {...newTab}
+                    href={`/products/${sc.slug ?? sc.id}.html`}
                     className="banner-hotspot-cell"
                     title={`Click to explore ${sc.heroHeading}`}
                     aria-label={`View ${sc.heroHeading} details`}
@@ -461,7 +475,7 @@ export function App({ isFactory = false }) {
             <div className="product-grid">
               {products.map((product) => (
                 <article className="product-card" key={product.title}>
-                  <a href={`/products/${product.slug}.html`} className="product-visual" style={{ display: 'block', textDecoration: 'none' }} title={`View ${product.title} details`}>
+                  <a {...newTab} href={`/products/${product.slug}.html`} className="product-visual" style={{ display: 'block', textDecoration: 'none' }} title={`View ${product.title} details`}>
                     <img 
                       src={product.image} 
                       alt={product.alt} 
@@ -474,7 +488,7 @@ export function App({ isFactory = false }) {
                   <div className="product-card-body">
                     <span className="tag-pill">{product.tag}</span>
                     <h3>
-                      <a href={`/products/${product.slug}.html`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                      <a {...newTab} href={`/products/${product.slug}.html`} style={{ color: 'inherit', textDecoration: 'none' }}>
                         {product.title}
                       </a>
                     </h3>
@@ -482,14 +496,7 @@ export function App({ isFactory = false }) {
                     <div className="spec-row">
                       {product.specs.map((spec) => <span key={spec}>{spec}</span>)}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: 'auto', paddingTop: '10px' }}>
-                      <a href={`/products/${product.slug}.html`} className="card-link" style={{ fontWeight: 800 }}>
-                        View Details <ArrowUpRight size={15} />
-                      </a>
-                      <a href="#quote" className="card-link" onClick={() => setPrefilledNote(`Inquiring about: ${product.title}`)} style={{ fontSize: '11px', color: 'var(--muted)' }}>
-                        Quick Quote
-                      </a>
-                    </div>
+                    <ProductActions title={product.title} />
                   </div>
                 </article>
               ))}
@@ -524,7 +531,7 @@ export function App({ isFactory = false }) {
             <div className="material-grid">
               {materials.map((material) => (
                 <article className="material-card" key={material.title}>
-                  <a href="/paper-bag-selection" aria-label={`Explore ${material.title} in Paper Bag Selection`} style={{ display: 'block', outlineOffset: '-3px' }}>
+                  <a {...newTab} href="/paper-bag-selection" aria-label={`Explore ${material.title} in Paper Bag Selection`} style={{ display: 'block', outlineOffset: '-3px' }}>
                     <img className="material-card-image" src={material.image} alt={`${material.title} paper bag finish example`} loading="lazy" decoding="async" />
                   </a>
                   <div className="material-card-content">
@@ -561,7 +568,7 @@ export function App({ isFactory = false }) {
                 <h3>Feel the paper before you commit.</h3>
                 <p>Share your brand direction and we will recommend a considered paper and finish combination.</p>
               </div>
-              <a className="button outline" href="#quote">Request material advice <ArrowUpRight size={17} /></a>
+              <a className="button outline" {...quoteLink}>Request material advice <ArrowUpRight size={17} /></a>
             </div>
           </section>
 
@@ -670,7 +677,7 @@ export function App({ isFactory = false }) {
                 <span className="compare-label">Paper Bag Works · Custom service</span>
                 <h3>Helps you get remembered</h3>
                 {['Structure built around your goal', 'One advisor from brief to delivery', 'Sample approval before production', 'Paper and finishes freely combined'].map((item) => <p key={item}><Check size={17} />{item}</p>)}
-                <a className="button primary" href="#quote">Talk through your project <ArrowUpRight size={17} /></a>
+                <a className="button primary" {...quoteLink}>Talk through your project <ArrowUpRight size={17} /></a>
               </div>
             </div>
           </section>
@@ -684,14 +691,14 @@ export function App({ isFactory = false }) {
             <div className="section-heading"><span className="eyebrow">WHOLESALE &amp; CUSTOM PRINTING</span><h2 id="sourcing-title">Find paper bags<br /><i>for your next order.</i></h2></div>
             <p>Looking for a paper bag manufacturer? Start with the bag style and intended use. We help you specify custom paper bags with logo printing, handles and finishes for bulk orders.</p>
             <div className="sourcing-grid">
-              <a href="/kraft-paper-bags.html"><img src="/assets/images/categories/kraft.webp" alt="Kraft shopping bags with cobalt blue printing" width="960" height="720" loading="lazy" /><h3>Kraft paper bags</h3><p>Compare brown and white paper bags, handle styles and custom printing for everyday retail.</p><span>Explore kraft bags →</span></a>
-              <a href="/paper-gift-bags.html"><img src="/assets/images/categories/gift.webp" alt="Forest green gift bag with champagne ribbon handles" width="960" height="720" loading="lazy" /><h3>Paper gift bags</h3><p>Plan branded gifts, event packaging and boutique presentation with a suitable paper and finish.</p><span>Explore gift bags →</span></a>
-              <a href="/products/sourdough-bread-bags.html"><img src="/assets/images/categories/bread-carrier.webp" alt="Individually wrapped loaf in a kraft carry bag with twisted paper handles" width="960" height="720" loading="lazy" /><h3>Paper bags for bread</h3><p>Carry individually wrapped loaves in kraft paper bags with twisted paper handles.</p><span>Explore bakery bags →</span></a>
+              <a {...newTab} href="/kraft-paper-bags.html"><img src="/assets/images/categories/kraft.webp" alt="Kraft shopping bags with cobalt blue printing" width="960" height="720" loading="lazy" /><h3>Kraft paper bags</h3><p>Compare brown and white paper bags, handle styles and custom printing for everyday retail.</p><span>Explore kraft bags →</span></a>
+              <a {...newTab} href="/paper-gift-bags.html"><img src="/assets/images/categories/gift.webp" alt="Forest green gift bag with champagne ribbon handles" width="960" height="720" loading="lazy" /><h3>Paper gift bags</h3><p>Plan branded gifts, event packaging and boutique presentation with a suitable paper and finish.</p><span>Explore gift bags →</span></a>
+              <a {...newTab} href="/products/sourdough-bread-bags.html"><img src="/assets/images/categories/bread-carrier.webp" alt="Individually wrapped loaf in a kraft carry bag with twisted paper handles" width="960" height="720" loading="lazy" /><h3>Paper bags for bread</h3><p>Carry individually wrapped loaves in kraft paper bags with twisted paper handles.</p><span>Explore bakery bags →</span></a>
             </div>
-            <p><a href="/industries">Find paper bags for your industry →</a></p><p className="sourcing-note">For paper bags wholesale, share your quantity, finished dimensions, artwork, delivery country and required date. A clear brief helps us quote the right construction and shipping scope.</p>
+            <p><a {...newTab} href="/industries">Find paper bags for your industry →</a></p><p className="sourcing-note">For paper bags wholesale, share your quantity, finished dimensions, artwork, delivery country and required date. A clear brief helps us quote the right construction and shipping scope.</p>
           </section>
           <section className="faq-section section-pad" id="faq">
-            <div className="faq-intro"><span className="eyebrow">FREQUENTLY ASKED QUESTIONS</span><h2>A few questions<br /><i>about paper bags.</i></h2><p>If you do not see your question here, send us your brief and we will answer directly.</p><a className="text-link" href="#quote">Ask us directly <MoveRight size={18} /></a></div>
+            <div className="faq-intro"><span className="eyebrow">FREQUENTLY ASKED QUESTIONS</span><h2>A few questions<br /><i>about paper bags.</i></h2><p>If you do not see your question here, send us your brief and we will answer directly.</p><a className="text-link" {...quoteLink}>Ask us directly <MoveRight size={18} /></a></div>
             <div className="faq-list">
               {faqs.map(([question, answer], index) => (
                 <div className={openFaq === index ? 'faq-item is-open' : 'faq-item'} key={question}>
@@ -744,20 +751,20 @@ export function App({ isFactory = false }) {
           <div>
             <h4>Product Collections</h4>
             <div className="footer-links">
-              <a href="/products.html">All Paper Bags</a>
+              <a {...homeTab} href="/products.html">All Paper Bags</a>
               <a {...homeLink('#products')}>Featured Paper Bags</a>
-              <a href="/size-options.html">38 Ready Die Sizes Catalog</a>
+              <a {...homeTab} href="/size-options.html">38 Ready Die Sizes Catalog</a>
               <a {...homeLink('#materials')}>Paper &amp; Finish Options</a>
             </div>
           </div>
           <div>
             <h4>Factory &amp; Compliance</h4>
             <div className="footer-links">
-              <a href="/factory.html">Factory Tour</a>
+              <a {...homeTab} href="/factory.html">Factory Tour</a>
               <a {...homeLink('#process')}>Manufacturing Workflow</a>
-              <a {...homeLink('#facility')}>Heidelberg Press Facility</a>
+              <a {...homeLink(isFactory ? '#facility' : '#factory-showcase')}>Heidelberg Press Facility</a>
               <a {...homeLink('#faq')}>FAQ &amp; MOQs</a>
-              <a {...(isFactory ? quoteLink : homeLink('#quote'))}>Request Sample Kit</a>
+              <a {...quoteLink}>Request Sample Kit</a>
             </div>
           </div>
           <div>
@@ -766,7 +773,7 @@ export function App({ isFactory = false }) {
               <a href="https://wa.me/8613760699327?text=Hello%20Paper%20Bag%20Works%2C%20I%20am%20interested%20in%20custom%20paper%20packaging." target="_blank" rel="noreferrer">
                 WhatsApp: +86 13760699327
               </a>
-              <a href="mailto:1@paperbagworks.com">Email: 1@paperbagworks.com</a>
+              <a {...homeTab} href="mailto:1@paperbagworks.com">Email: 1@paperbagworks.com</a>
               <span>FSC® Certified · 100% Recyclable</span>
             </div>
           </div>
@@ -833,7 +840,7 @@ export function App({ isFactory = false }) {
               </div>
             </a>
 
-            <a href="tel:+8613760699327" className="popover-action">
+            <a {...newTab} href="tel:+8613760699327" className="popover-action">
               <div className="action-icon phone-bg"><Phone size={17} /></div>
               <div className="action-info">
                 <strong>Direct Call</strong>
@@ -842,13 +849,9 @@ export function App({ isFactory = false }) {
             </a>
 
             <a 
-              href="#quote" 
+              {...quoteLink}
               className="popover-action quote-action"
-              onClick={(e) => {
-                e.preventDefault();
-                setBagMenuOpen(false);
-                navigateToHomeSection('#quote');
-              }}
+              onClick={() => setBagMenuOpen(false)}
             >
               <strong>Request Free Sample Kit &amp; Quote</strong>
               <ArrowUpRight size={15} />

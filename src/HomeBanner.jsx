@@ -1,5 +1,6 @@
 import { ArrowUpRight, CircleCheck, MessageCircle } from 'lucide-react';
 import React, { useState, useEffect, useRef } from 'react';
+import { quoteLink } from './ContactPanel';
 import './HomeBanner.css';
 
 const interval = 3500;
@@ -14,7 +15,7 @@ const slides = [
   style: { '--slide-ink': ink, '--accent': accent, '--slide-paper': paper, '--pos': position, '--wash': wash, '--button': button || '#fff' },
 }));
 
-export default function HomeBanner({ onQuote }) {
+export default function HomeBanner() {
   const [{ active, previous }, setSlide] = useState({ active: 0, previous: -1 });
   const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -50,44 +51,6 @@ export default function HomeBanner({ onQuote }) {
     event.preventDefault();
     event.currentTarget.focus({ preventScroll: true });
     select(active + (event.key === 'ArrowLeft' ? -1 : 1));
-  }
-
-  // Images above the form can finish loading during the first smooth scroll.
-  const scrollCleanup = useRef(null);
-  useEffect(() => () => scrollCleanup.current?.(), []);
-
-  function requestQuote(event) {
-    event.preventDefault();
-    scrollCleanup.current?.();
-    const form = document.getElementById('quote');
-    if (!form) return;
-    const controller = new AbortController();
-    const { signal } = controller;
-    let idle, limit;
-    function stop() {
-      controller.abort();
-      clearTimeout(idle);
-      clearTimeout(limit);
-      scrollCleanup.current = null;
-    }
-    function settle() {
-      clearTimeout(idle);
-      idle = setTimeout(() => {
-        const offset = form.getBoundingClientRect().top;
-        const header = document.querySelector('.topbar')?.offsetHeight || 0;
-        stop();
-        if (Math.abs(offset - header) > 4) {
-          window.scrollBy({ top: offset - header, behavior: 'smooth' });
-        }
-      }, 180);
-    }
-    scrollCleanup.current = stop;
-    for (const type of ['wheel', 'keydown', 'touchstart', 'pointerdown']) {
-      window.addEventListener(type, stop, { signal, passive: true });
-    }
-    window.addEventListener('scroll', settle, { signal, passive: true });
-    limit = setTimeout(stop, 5000);
-    onQuote();
   }
 
   function endSwipe(event) {
@@ -130,8 +93,8 @@ export default function HomeBanner({ onQuote }) {
                 <div className="hero-actions" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
                   onPointerEnter={e => { if (e.pointerType === 'mouse') setHover(true); }}
                   onPointerLeave={() => setHover(false)}>
-                  <a className="button primary" tabIndex={i === active ? 0 : -1} href={options ? '/paper-bag-selection.html' : '#quote'}
-                    onClick={options ? undefined : requestQuote}>
+                  <a className="button primary" tabIndex={i === active ? 0 : -1}
+                    href={options ? '/paper-bag-selection.html' : quoteLink.href} target="_blank" rel="noopener noreferrer">
                     {s.action}{factory ? <ArrowUpRight size={18} /> : <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>}
                   </a>
                   <a className="button button-whatsapp" tabIndex={i === active ? 0 : -1}

@@ -90,6 +90,7 @@ export default function ShowcaseSections() {
               <a
                 className="factory-card-img-wrap"
                 href="https://www.paperbagworks.com/factory"
+                target="_blank" rel="noopener noreferrer"
                 aria-label={`Explore our factory: ${item.title}`}
               >
                 <img 
