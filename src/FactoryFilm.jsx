@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import './FactoryFilm.css';
 
 const poster = '/assets/video/print-inspection.webp';
-const source = '/assets/video/inside-our-factory.mp4';
+const source = '/assets/video/inside-our-factory.mp4?v=paper-motion';
 
 export default function FactoryFilm() {
   const dialog = useRef(null);
