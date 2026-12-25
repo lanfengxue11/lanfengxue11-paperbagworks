@@ -45,9 +45,6 @@
   height: auto;
   max-height: none;
   aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: #eeeae2;
-}
-.mainpic > img, .thumbs img {
   object-fit: cover;
+  background: #eeeae2;
 }
