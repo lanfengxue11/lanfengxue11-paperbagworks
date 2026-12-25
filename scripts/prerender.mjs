@@ -1,3 +1,4 @@
+import { addBlogPicks } from './blog-picks.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 import React from 'react';
@@ -5,6 +6,7 @@ import { renderToString } from 'react-dom/server';
 
 // Pre-fill both static catalog routes from the same cards before JavaScript runs.
 const catalog = await readFile('public/products.html', 'utf8');
+await addBlogPicks(catalog);
 const cards = [...catalog.matchAll(/<div\b[^>]*\bclass="hub-card-item"[^>]*>/g)].map(([tag]) => ({
   category: tag.match(/\bdata-category="([^"]+)"/)?.[1],
   type: tag.match(/\bdata-type="([^"]+)"/)?.[1],

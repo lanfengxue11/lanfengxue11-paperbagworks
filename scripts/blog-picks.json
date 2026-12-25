@@ -1,0 +1,173 @@
+{
+  "aql-2-5-paper-bag-quality-inspection": {
+    "after": 1,
+    "products": [
+      "custom-wine-bottle-paper-bags",
+      "wide-grey-paper-shopping-bag-with-woven-straps",
+      "candle-jar-gift-bags"
+    ],
+    "copy": "Compare the base and handle attachment points when planning a load test for bottles, apparel or glass jars."
+  },
+  "china-paper-bag-supplier-audit-checklist": {
+    "after": 3,
+    "products": [
+      "kraft-paper-bags-with-handles",
+      "rose-gold-foil-cosmetic-bag",
+      "envelope-ribbon-bow-gift-bag"
+    ],
+    "copy": "Ask a prospective supplier for samples that show how they handle kraft stock, foil registration and ribbon assembly."
+  },
+  "cny-paper-bag-production-deadlines": {
+    "after": 3,
+    "products": [
+      "forest-green-embossed-holiday-bag",
+      "black-and-gold-luxury-paper-bag-for-corporate-gifts",
+      "plain-brown-kraft-paper-shopping-bag"
+    ],
+    "copy": "Plan holiday and corporate runs early, then price a plain kraft backup for late reorders."
+  },
+  "custom-paper-bags-moq-guide": {
+    "after": 2,
+    "products": [
+      "kraft-paper-bags-with-handles",
+      "square-custom-kraft-paper-bag-for-boutiques",
+      "large-white-kraft-paper-shopping-bag-for-apparel"
+    ],
+    "copy": "Ask which of these shapes can use an existing die before comparing minimum quantities."
+  },
+  "custom-paper-bags-wholesale-cost": {
+    "after": 1,
+    "products": [
+      "plain-brown-kraft-paper-shopping-bag",
+      "natural-kraft-lifestyle-tote",
+      "rose-gold-foil-cosmetic-bag"
+    ],
+    "copy": "Request the same quantity for each design to see how paper, handle construction and foil affect the quote."
+  },
+  "die-cut-punch-handle-vs-folded-patch": {
+    "after": 2,
+    "products": [
+      "die-cut-handle-flat-fold-kraft-bag",
+      "die-cut-brown-kraft-paper-bag-with-handle",
+      "trapezoid-paper-shopping-bag-with-die-cut-handle"
+    ],
+    "copy": "Compare the grip opening and the paper above it on three die-cut shapes. Ask about reinforcement for your load."
+  },
+  "ecommerce-kraft-bags-vs-poly-mailers": {
+    "after": 3,
+    "products": [
+      "ecommerce-retail-bags",
+      "large-white-kraft-paper-shopping-bag-for-apparel",
+      "die-cut-handle-flat-fold-kraft-bag"
+    ],
+    "copy": "For store pickup, compare carrying space and grip. Confirm outer packaging separately for parcel delivery."
+  },
+  "envelope-ribbon-bow-gift-bags": {
+    "after": 2,
+    "products": [
+      "envelope-ribbon-bow-gift-bag",
+      "fold-over-ribbon-paper-gift-bag",
+      "small-jewelry-gift-bags"
+    ],
+    "copy": "Compare folded closures and bow placement for a gift box or a small jewelry case."
+  },
+  "export-packaging-paper-bags-shipping": {
+    "after": 2,
+    "products": [
+      "minimal-ivory-paper-shopping-bag-with-black-cord",
+      "green-textured-paper-gift-bag-with-ribbon-handles",
+      "wide-grey-paper-shopping-bag-with-woven-straps"
+    ],
+    "copy": "Compare how cords, ribbons and woven straps lie against the bag when packed flat."
+  },
+  "flexo-vs-offset-printing-paper-bags": {
+    "after": 2,
+    "products": [
+      "custom-printed-kraft-paper-bag-with-bread-illustration",
+      "pink-gradient-custom-printed-paper-bag-for-beauty",
+      "vintage-floral-custom-paper-gift-bag"
+    ],
+    "copy": "Use these artwork examples to discuss fine lines, gradients and detailed patterns with your printer."
+  },
+  "food-contact-safe-kraft-paper-bags": {
+    "after": 3,
+    "products": [
+      "sourdough-bread-bags",
+      "food-takeaway-bags",
+      "die-cut-cookie-gift-bags"
+    ],
+    "copy": "Compare formats for bread, takeout and wrapped cookies. Confirm food-contact suitability for the exact materials and use."
+  },
+  "fsc-certified-paper-bags-eudr-guide": {
+    "after": 3,
+    "products": [
+      "plain-brown-kraft-paper-shopping-bag",
+      "custom-printed-white-kraft-bakery-paper-bag",
+      "tall-custom-printed-white-card-paper-bag"
+    ],
+    "copy": "For each paper stock, request documentation for the specific order before approving a certification mark."
+  },
+  "luxury-paper-bag-finishes-foil-embossing": {
+    "after": 2,
+    "products": [
+      "rose-gold-foil-cosmetic-bag",
+      "embossed-luxury-boutique-bag",
+      "forest-green-embossed-holiday-bag"
+    ],
+    "copy": "Compare rose gold on blush paper, subtle embossing on ivory and gold foil on dark green."
+  },
+  "pantone-color-matching-kraft-paper": {
+    "after": 1,
+    "products": [
+      "custom-printed-white-kraft-bakery-paper-bag",
+      "custom-printed-kraft-paper-bag-with-bread-illustration",
+      "blue-and-white-custom-kraft-paper-bag-for-events"
+    ],
+    "copy": "Compare light and natural kraft backgrounds, then request a proof of your brand color on the chosen stock."
+  },
+  "paper-bag-dieline-artwork-setup-guide": {
+    "after": 2,
+    "products": [
+      "coral-pink-custom-paper-bag-with-oversized-lettering",
+      "trapezoid-paper-shopping-bag-with-die-cut-handle",
+      "envelope-ribbon-bow-gift-bag"
+    ],
+    "copy": "Check where large lettering, handle openings and closure folds sit on your artwork template."
+  },
+  "paper-bag-handles-load-rating-guide": {
+    "after": 2,
+    "products": [
+      "kraft-paper-bags-with-handles",
+      "cobalt-blue-custom-paper-bag-with-rope-handles",
+      "green-textured-paper-gift-bag-with-ribbon-handles"
+    ],
+    "copy": "Compare twisted paper, rope and ribbon handles. Try each grip with the weight of your own product."
+  },
+  "small-business-custom-paper-bags-guide": {
+    "after": 3,
+    "products": [
+      "plain-brown-kraft-paper-shopping-bag",
+      "square-custom-kraft-paper-bag-for-boutiques",
+      "brown-kraft-paper-shopping-bag-with-black-ribbon"
+    ],
+    "copy": "Start with plain kraft and compare how a different shape or a contrasting ribbon changes the presentation."
+  },
+  "turn-top-hem-bottom-board-reinforcement": {
+    "after": 2,
+    "products": [
+      "custom-wine-bottle-paper-bags",
+      "candle-jar-gift-bags",
+      "printed-paper-bags-for-books"
+    ],
+    "copy": "Compare the base dimensions needed for a tall bottle, a glass jar and a stack of books."
+  },
+  "white-cardboard-vs-kraft-paper-guide": {
+    "after": 2,
+    "products": [
+      "tall-custom-printed-white-card-paper-bag",
+      "large-white-kraft-paper-shopping-bag-for-apparel",
+      "natural-brown-custom-kraft-paper-bag-for-organic-retail"
+    ],
+    "copy": "Compare white card, white kraft and natural kraft before selecting a stock for your artwork."
+  }
+}
