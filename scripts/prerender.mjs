@@ -18,13 +18,28 @@ const countedCatalog = catalog.replace(
 );
 
 // Use native product links for the entire image, including its badges.
-const linkedCatalog = countedCatalog.replace(
+function quoteCards(html) {
+  return html.replace(/<div class="hub-card-item"[^>]*>[\s\S]*?<a href="\/products\/[\w-]+" class="hub-btn-view">[\s\S]*?<\/a>/g, card => {
+    const sku = card.match(/class="hub-num-badge">(PBW-\d+)/)?.[1];
+    const title = card.match(/class="hub-card-title"[^>]*>([^<]+)/)?.[1]?.trim().replaceAll('&amp;', '&');
+    if (!sku || !title) return card;
+    const product = encodeURIComponent(sku + ' | ' + title);
+    return card.replaceAll("querySelector('.hub-btn-view')", "querySelector('a.hub-card-media')")
+      .replace(/<a href="\/products\/[\w-]+" class="hub-btn-view">[\s\S]*?<\/a>/,
+        '<a href="/request-a-quote?product=' + product + '" class="hub-btn-view" target="_blank" rel="noopener">Request a Quote →</a>');
+  });
+}
+function linkCards(countedCatalog) {
+return quoteCards(countedCatalog.replace(
   /(<div class="hub-card-item"[^>]*\bid="([\w-]+)"[^>]*>\s*)<div class="hub-card-media"[^>]*>([\s\S]*?)<\/div>(\s*<div class="hub-card-body")/g,
   (_, start, slug, media, body) =>
     start + '<a class="hub-card-media" target="_blank" rel="noopener" style="display:block;text-decoration:none" href="/products/' +
     slug + '">' + media + '</a>' + body
 ).replace('.hub-card-img {', '.hub-card-media > * { pointer-events:none; }\n    .hub-card-img {')
- .replace('/assets/catalogue/catalog.js"', '/assets/catalogue/catalog.js?v=links1"');
+ .replace('/assets/catalogue/catalog.js"', '/assets/catalogue/catalog.js?v=quote2"'));
+}
+
+const linkedCatalog = linkCards(countedCatalog);
 for (const file of ['dist/products.html', 'dist/products/index.html']) {
   await writeFile(file, linkedCatalog);
 }
@@ -57,6 +72,6 @@ for (const file of await readdir('dist/products')) {
   const path = 'dist/products/' + file;
   const page = await readFile(path, 'utf8');
   if (!page.includes('pbw-config.js') && /<h1\b/i.test(page)) {
-    await writeFile(path, page.replace(/<\/body>/i, '<script src="/assets/catalogue/pbw-config.js?v=2"></script></body>'));
+    await writeFile(path, linkCards(page).replace(/<\/body>/i, '<script src="/assets/catalogue/pbw-config.js?v=2"></script></body>'));
   }
 }
