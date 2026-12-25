@@ -48,3 +48,6 @@
   object-fit: contain;
   background: #eeeae2;
 }
+.mainpic > img, .thumbs img {
+  object-fit: cover;
+}
