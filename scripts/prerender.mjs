@@ -40,3 +40,14 @@ try {
 } finally {
   await server.close();
 }
+
+// Load the paper, size and quantity selector on both product templates.
+const { readdir } = await import('node:fs/promises');
+for (const file of await readdir('dist/products')) {
+  if (!file.endsWith('.html') || file === 'index.html') continue;
+  const path = 'dist/products/' + file;
+  const page = await readFile(path, 'utf8');
+  if (!page.includes('pbw-config.js') && /<h1\b/i.test(page)) {
+    await writeFile(path, page.replace(/<\/body>/i, '<script src="/assets/catalogue/pbw-config.js?v=1"></script></body>'));
+  }
+}
