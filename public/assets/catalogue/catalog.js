@@ -26,7 +26,9 @@ function update(change=false){
   const match=inGroup(card,category)&&words.every(w=>keywords[i].includes(w));
   card.style.display=match?'flex':'none';
   if(match)count++;
-  card.querySelector('.hub-btn-view').href='/products/'+card.id+suffix;
+  card.querySelectorAll('.hub-btn-view, a.hub-card-media').forEach(link => {
+    link.href='/products/'+card.id+suffix;
+  });
  });
  empty.hidden=count>0;
  tabs.forEach(t=>{

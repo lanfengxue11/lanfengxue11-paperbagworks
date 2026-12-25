@@ -16,8 +16,17 @@ const countedCatalog = catalog.replace(
     return button + label + ' (' + count + ')' + close;
   },
 );
+
+// Use native product links for the entire image, including its badges.
+const linkedCatalog = countedCatalog.replace(
+  /(<div class="hub-card-item"[^>]*\bid="([\w-]+)"[^>]*>\s*)<div class="hub-card-media"[^>]*>([\s\S]*?)<\/div>(\s*<div class="hub-card-body")/g,
+  (_, start, slug, media, body) =>
+    start + '<a class="hub-card-media" style="display:block;text-decoration:none" href="/products/' +
+    slug + '">' + media + '</a>' + body
+).replace('.hub-card-img {', '.hub-card-media > * { pointer-events:none; }\n    .hub-card-img {')
+ .replace('/assets/catalogue/catalog.js"', '/assets/catalogue/catalog.js?v=links1"');
 for (const file of ['dist/products.html', 'dist/products/index.html']) {
-  await writeFile(file, countedCatalog);
+  await writeFile(file, linkedCatalog);
 }
 
 // Emit the same initial React view as HTML so content is available before JavaScript.
