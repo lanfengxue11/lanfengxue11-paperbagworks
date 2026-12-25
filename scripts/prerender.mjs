@@ -48,6 +48,6 @@ for (const file of await readdir('dist/products')) {
   const path = 'dist/products/' + file;
   const page = await readFile(path, 'utf8');
   if (!page.includes('pbw-config.js') && /<h1\b/i.test(page)) {
-    await writeFile(path, page.replace(/<\/body>/i, '<script src="/assets/catalogue/pbw-config.js?v=1"></script></body>'));
+    await writeFile(path, page.replace(/<\/body>/i, '<script src="/assets/catalogue/pbw-config.js?v=2"></script></body>'));
   }
 }
