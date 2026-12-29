@@ -563,23 +563,47 @@ h2 i, .quote-intro h2 i, .faq-intro h2 i, .factory-copy h2 i { color: var(--eco)
 
 /* Home industry catalog */
 #applications {
-  /* Full section background, fluid content, slower growth on wide displays. */
-  --catalog-width: min(90%, 752px + 20%, 1200px);
-  padding-inline: calc((100% - var(--catalog-width)) / 2);
+  /* Share the page gutters with the stats and product grids. */
+  padding-top: clamp(44px, 4.3vw, 80px);
   container-type: inline-size;
 }
+#applications .section-heading {
+  max-width: none;
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
 #applications .section-heading h2 {
-  font-size: clamp(25px, min(8.85cqi, 14px + 4.8cqi), 64px);
+  font-size: clamp(min(8.55vw, 38px), 4.6vw, 66px);
+  text-wrap: balance;
+}
+@container (min-width: 968px) {
+  #applications .section-heading {
+    display: grid;
+    grid-template-columns: 2.1fr 1fr;
+    column-gap: 3%;
+    align-items: end;
+  }
+  #applications .section-heading h2 { margin-bottom: 0; }
+  #applications .section-heading p {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-bottom: 4px;
+    text-wrap: pretty;
+  }
 }
 #applications .industry-catalog {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 2cqi, 21px) 2%;
-  padding: 3% clamp(2%, 6.5% - 16px, 5%);
+  gap: clamp(12px, 1.7cqi, 24px) 1.75%;
+  padding-block: clamp(10px, 1.7cqi, 32px);
+  padding-inline: max(1.75%, 6% - 44px, 20% - 280px);
   background: #faf8f2;
   border-radius: 12px;
   color: #183c2c;
   scroll-margin-top: 84px;
+}
+@media (max-width: 768px) {
+  /* Offset the change in .section-pad so images keep shrinking at 768px. */
+  #applications .industry-catalog { padding-inline: 2.3%; }
 }
 #applications .industry-entry { min-width: 0; display: flex; flex-direction: column; }
 #applications .industry-photo {
@@ -587,7 +611,7 @@ h2 i, .quote-intro h2 i, .faq-intro h2 i, .factory-copy h2 i { color: var(--eco)
   width: 100%;
   aspect-ratio: 36 / 25;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: clamp(5px, .7vw, 10px);
 }
 #applications .industry-photo img {
   width: 100%;
@@ -601,7 +625,7 @@ h2 i, .quote-intro h2 i, .faq-intro h2 i, .factory-copy h2 i { color: var(--eco)
   flex: 1;
   gap: clamp(5px, 1cqi, 11px);
   padding: clamp(8px, 1.05cqi, 11px) 1px;
-  font: normal clamp(15px, 2.1cqi, 22px)/1.17 Georgia, 'Times New Roman', serif;
+  font: normal clamp(15px, 1.75cqi, 24px)/1.17 Georgia, 'Times New Roman', serif;
   letter-spacing: -.03em;
   border-bottom: 1px solid #d9d2c2;
   transition: border-color .25s;
