@@ -21,6 +21,14 @@ import p05 from './assets/images/products/product-05-maison-embossed-luxury.webp
 import p06 from './assets/images/products/product-06-lumiere-blush-cosmetic.webp';
 import p07 from './assets/images/products/product-07-lamour-ribbon-bow-gift.webp';
 import p08 from './assets/images/products/product-08-forest-green-embossed-holiday.webp';
+import lifestyle01 from './assets/images/products/hover-01.webp';
+import lifestyle02 from './assets/images/products/hover-02.webp';
+import lifestyle03 from './assets/images/products/hover-03.webp';
+import lifestyle04 from './assets/images/products/hover-04.webp';
+import lifestyle05 from './assets/images/products/hover-05.webp';
+import lifestyle06 from './assets/images/products/hover-06.webp';
+import lifestyle07 from './assets/images/products/hover-07.webp';
+import lifestyle08 from './assets/images/products/hover-08.webp';
 import finFoil from './assets/images/finishes/foil-stamping.webp';
 import finEmboss from './assets/images/finishes/tactile-embossing.webp';
 import finUv from './assets/images/finishes/spot-uv.webp';
@@ -64,6 +72,7 @@ const products = [
     tag: 'BAKERY & CAFE · ECO KRAFT',
     title: 'Kraft Paper Bags with Handles',
     image: p01,
+    lifestyle: lifestyle01,
     alt: 'Custom Food Grade Brown Kraft Bakery and Coffee Takeaway Paper Bag with Twisted Paper Handle',
     description: 'Food-grade virgin brown kraft paper engineered for hot artisan sourdough loaves, pastry boxes and beverage takeaway with reinforced twisted handles.',
     specs: ['MOQ 100 PCS', '120–150 GSM', 'TWISTED KRAFT'],
@@ -75,6 +84,7 @@ const products = [
     tag: 'ORGANIC · HERB TWILL HANDLE',
     title: 'Heavyweight Kraft Paper Shopping Bags with Cotton Twill Handles',
     image: p02,
+    lifestyle: lifestyle02,
     alt: 'Earthside Natural Living Custom Unbleached Brown Kraft Shopping Bag with Cotton Twill Handles',
     description: 'Heavyweight unbleached biodegradable kraft paper with premium herringbone cotton twill ribbon handles for organic skincare and sustainable lifestyle brands.',
     specs: ['MOQ 200 PCS', '180–230 GSM', 'COTTON TWILL'],
@@ -86,6 +96,7 @@ const products = [
     tag: 'MINIMALIST · FLAT PACK',
     title: 'Minimalist Die-Cut Handle Kraft Bag',
     image: p03,
+    lifestyle: lifestyle03,
     alt: 'Kinfolk Bookstore Minimalist Die-Cut Handle Brown Kraft Paper Bag Flat Pack Wholesale',
     description: 'Precision die-cut punch-out handle carrier in natural kraft stock. Space-saving flat-fold design perfect for bookstores, pop-ups, events and retail campaigns.',
     specs: ['MOQ 100 PCS', '140–180 GSM', 'DIE-CUT PUNCH'],
@@ -97,6 +108,7 @@ const products = [
     tag: 'BOUTIQUE · STREETWEAR',
     title: 'Large White Paper Shopping Bags for Apparel',
     image: p04,
+    lifestyle: lifestyle04,
     alt: 'BLVCK Paris Custom Oversized Monochromatic White Art Card Fashion Shopping Bag with Wide Webbing Handles',
     description: 'Extra-large high-density white art card shopping bag with contrast typography, side gusset imprint, and heavy-duty wide grosgrain webbing handles for fashion apparel.',
     specs: ['MOQ 200 PCS', '250–300 GSM', 'WIDE WEBBING'],
@@ -108,6 +120,7 @@ const products = [
     tag: 'HAUTE COUTURE · SATIN RIBBON',
     title: 'Ivory Boutique Paper Bags with Satin Ribbon Handles',
     image: p05,
+    lifestyle: lifestyle05,
     alt: 'Maison Lumiere Paris Luxury Ivory Boutique Paper Bag with Wide Satin Handles',
     description: 'Museum-grade ivory uncoated art card featuring architectural detailing, crisp turn-top hems, and luxury black satin ribbon shoulder handles.',
     specs: ['MOQ 300 PCS', '300–350 GSM', 'SATIN RIBBON'],
@@ -119,6 +132,7 @@ const products = [
     tag: 'COSMETICS · ROSE GOLD FOIL',
     title: 'Blush Pink Cosmetic Paper Bags with Rose Gold Foil',
     image: p06,
+    lifestyle: lifestyle06,
     alt: 'Lumiere Skin Radiance Custom Blush Pink Cosmetic Paper Bag with Rose Gold Hot Foil Stamping',
     description: 'Velvet soft-touch blush pink card adorned with brilliant rose gold metallic hot foil stamping and concealed silk ribbon handles for high-end skincare & perfumes.',
     specs: ['MOQ 300 PCS', '250 GSM CARD', 'CONCEALED SILK'],
@@ -130,6 +144,7 @@ const products = [
     tag: 'LUXURY GIFT · BOW TIE CLOSURE',
     title: 'Fold-Over Paper Gift Bags with Satin Ribbon Bows',
     image: p07,
+    lifestyle: lifestyle07,
     alt: 'LAmour Paris Luxury Fold-Over Envelope Gift Bag with Black Satin Ribbon Bow Closure',
     description: 'Rigid envelope fold-over flap secured with a hand-tied luxury satin bow knot. Ideal for haute jewelry gifting, designer fragrances, VIP launches and wedding favors.',
     specs: ['MOQ 300 PCS', '300 GSM BOARD', 'SATIN BOW TIE'],
@@ -141,6 +156,7 @@ const products = [
     tag: 'HOLIDAY & GALA · GOLD CREST',
     title: 'Forest Green Holiday Paper Gift Bags with Gold Foil',
     image: p08,
+    lifestyle: lifestyle08,
     alt: 'Harrods London Forest Green Luxury Holiday Shopping Paper Bag with Gold Foil Crest and Twisted Rope Handles',
     description: 'Deep forest green dyed kraft with precision metallic gold foil crest stamping and gold ribbon or cord handles for gala gifting and holiday luxury campaigns.',
     specs: ['MOQ 300 PCS', '250 GSM STOCK', 'GOLD FOIL CREST'],
@@ -466,13 +482,22 @@ export function App({ isFactory = false }) {
             <div className="product-grid">
               {products.map((product) => (
                 <article className="product-card" key={product.title}>
-                  <a {...newTab} href={`/products/${product.slug}.html`} className="product-visual" style={{ display: 'block', textDecoration: 'none' }} title={`View ${product.title} details`}>
+                  <a {...newTab} href={`/products/${product.slug}.html`} className="product-visual" style={{ display: 'block', textDecoration: 'none' }}>
                     <img 
                       src={product.image} 
                       alt={product.alt} 
                       className="product-img"
                       loading="lazy"
                       decoding="async"
+                    />
+                    <img
+                      src={product.lifestyle}
+                      alt=""
+                      className="product-lifestyle"
+                      loading="lazy"
+                      decoding="async"
+                      fetchpriority="low"
+                      onError={event => { event.currentTarget.style.display = 'none'; }}
                     />
                     <span className="product-number">{product.number}</span>
                   </a>
