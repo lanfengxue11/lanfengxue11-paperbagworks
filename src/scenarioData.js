@@ -11,9 +11,21 @@ import img07 from './assets/images/scenarios/scenario-07-corporate-events.webp';
 import img08 from './assets/images/scenarios/scenario-08-cosmetics-beauty.webp';
 import img09 from './assets/images/scenarios/scenario-09-jewelry-boutique.webp';
 
+import bakeryImage from './assets/images/industries/industry-bakery.webp';
+import cafeImage from './assets/images/industries/industry-cafe.webp';
+import wellnessImage from './assets/images/industries/industry-wellness.webp';
+import ecommerceImage from './assets/images/industries/industry-ecommerce.webp';
+import giftImage from './assets/images/industries/industry-gift.webp';
+import fashionImage from './assets/images/industries/industry-fashion.webp';
+import corporateImage from './assets/images/industries/industry-corporate.webp';
+import cosmeticsImage from './assets/images/industries/industry-cosmetics.webp';
+import jewelryImage from './assets/images/industries/industry-jewelry.webp';
+
 export const SCENARIO_PAGES = [
   {
     id: 'sourdough-bread-bags',
+    gridTitle: 'Bakery',
+    gridImage: bakeryImage,
     slug: 'sourdough-bread-bags',
     scenarioNum: '01',
     navTitle: '01 · Sourdough & Artisan Bread',
@@ -58,6 +70,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'food-takeaway-bags',
+    gridTitle: 'Food & Café',
+    gridImage: cafeImage,
     slug: 'food-takeaway-bags',
     scenarioNum: '02',
     navTitle: '02 · Food & Beverage Takeaway',
@@ -100,6 +114,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'wellness-organic-bags',
+    gridTitle: 'Wellness',
+    gridImage: wellnessImage,
     navTitle: '03 · Pure & Natural Wellness Bags',
     categoryTag: 'WELLNESS & PHARMACY · ORGANIC',
     seoTitle: 'Custom Eco Wellness Paper Bags | Organic Pharmacy & Health Packaging',
@@ -140,6 +156,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'ecommerce-retail-bags',
+    gridTitle: 'E-commerce',
+    gridImage: ecommerceImage,
     slug: 'ecommerce-retail-bags',
     navTitle: '04 · E-Commerce & Retail Bags',
     categoryTag: 'E-COMMERCE · LOGISTICS CARRY',
@@ -180,6 +198,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'luxury-gift-bags',
+    gridTitle: 'Gift',
+    gridImage: giftImage,
     slug: 'luxury-gift-bags',
     navTitle: '05 · Luxury Gift & Bow Tie Bags',
     categoryTag: 'LUXURY GIFT · SATIN BOW FLAP',
@@ -219,6 +239,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'fashion-apparel-bags',
+    gridTitle: 'Fashion',
+    gridImage: fashionImage,
     slug: 'fashion-apparel-bags',
     navTitle: '06 · Fashion & Apparel Bags',
     categoryTag: 'HIGH FASHION · RUNWAY MINIMAL',
@@ -259,6 +281,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'corporate-event-bags',
+    gridTitle: 'Corporate',
+    gridImage: corporateImage,
     slug: 'corporate-event-bags',
     navTitle: '07 · Corporate & Exhibition Bags',
     categoryTag: 'CORPORATE · SUMMITS & EVENTS',
@@ -298,6 +322,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'cosmetics-beauty-bags',
+    gridTitle: 'Cosmetics',
+    gridImage: cosmeticsImage,
     slug: 'cosmetics-beauty-bags',
     navTitle: '08 · Cosmetics & Beauty Bags',
     categoryTag: 'COSMETICS & BEAUTY · SAGE VELVET',
@@ -337,6 +363,8 @@ export const SCENARIO_PAGES = [
   },
   {
     id: 'jewelry-boutique-bags',
+    gridTitle: 'Jewelry & Boutique',
+    gridImage: jewelryImage,
     slug: 'jewelry-boutique-bags',
     navTitle: '09 · Jewelry & Luxury Boutique Bags',
     categoryTag: 'HIGH JEWELRY · GOLD TWIST ROPE',

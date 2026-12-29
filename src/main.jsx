@@ -10,7 +10,6 @@ import { SCENARIO_PAGES } from './scenarioData';
 import ScenarioPage from './ScenarioPage';
 import ProductsHubPage from './ProductsHubPage';
 const brandIcon = '/assets/images/paper-bag-works-icon.svg';
-import appV2 from './assets/images/industry-applications-v2.webp';
 import processWorkflow from './assets/images/custom-manufacturing-process.webp';
 import craftShowcase from './assets/images/craftsmanship-atelier-showcase.webp';
 import paperComparison from './assets/images/paper-comparison.webp';
@@ -428,7 +427,7 @@ export function App({ isFactory = false }) {
             </div>
           </section>
 
-          {/* 9 Applications Section (Visual 9-Grid with 9 Clickable Scenario Hotspots) */}
+          {/* Industry applications */}
           <section className="applications-section section-pad" id="applications">
             <div className="section-heading">
               <span className="eyebrow">TAILORED INDUSTRY SOLUTIONS</span>
@@ -436,32 +435,24 @@ export function App({ isFactory = false }) {
               <p>Explore paper bag options by industry. Click any scenario on the visual grid to inspect real factory dielines, recommended paper substrates, and technical specifications.</p>
             </div>
 
-            {/* Visual 9-Grid Banner with 9 Clickable Scenario Hyperlinks */}
-            <div className="applications-banner-wrapper interactive-grid-banner">
-              <img 
-                src={appV2} 
-                alt="Custom Paper Bag Industry Application Scenarios: Bakery, Food & Beverage, Pharmacy, E-commerce, Gift, Fashion, Corporate, Cosmetics, Jewelry & Boutique" 
-                className="applications-grid-img"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="banner-hotspots-grid">
-                {SCENARIO_PAGES.map((sc) => (
-                  <a
-                    key={sc.id}
-                    {...newTab}
-                    href={`/products/${sc.slug ?? sc.id}.html`}
-                    className="banner-hotspot-cell"
-                    title={`Click to explore ${sc.heroHeading}`}
-                    aria-label={`View ${sc.heroHeading} details`}
-                  >
-                    <span className="hotspot-hover-pill">
-                      <span>{sc.navTitle.split('·')[1]?.trim() || sc.heroHeading}</span>
-                      <ArrowUpRight size={13} />
-                    </span>
-                  </a>
-                ))}
-              </div>
+            <div className="industry-catalog" id="industry-catalog">
+              {SCENARIO_PAGES.map((sc, index) => (
+                <a
+                  key={sc.id}
+                  {...newTab}
+                  href={`/products/${sc.slug ?? sc.id}.html`}
+                  className="industry-entry"
+                >
+                  <span className="industry-photo">
+                    <img src={sc.gridImage} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="industry-caption">
+                    <small aria-hidden="true">{String(index + 1).padStart(2, '0')}</small>
+                    <span>{sc.gridTitle}</span>
+                    <ArrowUpRight aria-hidden="true" strokeWidth={1.6} />
+                  </span>
+                </a>
+              ))}
             </div>
           </section>
 
