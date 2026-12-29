@@ -526,7 +526,11 @@ export function App({ isFactory = false }) {
               <h2>Seamless workflow,<br /><i>from concept to delivery.</i></h2>
               <p>Our structured manufacturing workflow ensures every detail — from requirements and 3D dieline engineering to sample approval, automated mass production and 100% QC inspection — meets your brand standards.</p>
             </div>
-            <div className="workflow-banner-wrapper">
+            <a
+              className="workflow-banner-wrapper"
+              href="https://www.paperbagworks.com/paper-bag-selection"
+              aria-label="Explore paper bag selection and customization options"
+            >
               <img 
                 src={processWorkflow} 
                 alt="Paper Bag Works Custom Manufacturing Process: Requirements, Custom Design, Sampling, Mass Production, QC Inspection, Global Delivery" 
@@ -534,7 +538,7 @@ export function App({ isFactory = false }) {
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+            </a>
           </section>
 
           {/* Materials & Finishes Section */}

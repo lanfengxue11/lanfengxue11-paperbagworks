@@ -206,7 +206,8 @@ h2 i, .quote-intro h2 i, .faq-intro h2 i, .factory-copy h2 i { color: var(--eco)
 .applications-section { padding-top: 104px; padding-bottom: 40px; background: #ffffff; border-bottom: 1px solid var(--line); }
 
 .workflow-section { padding-top: 48px; padding-bottom: 52px; background: #fbf9f5; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.workflow-banner-wrapper { margin-top: 38px; border-radius: 12px; overflow: hidden; border: 1px solid var(--eco-line); background: #ffffff; box-shadow: 0 10px 32px rgba(20,32,24,.06); transition: transform var(--ease), box-shadow var(--ease); }
+.workflow-banner-wrapper { display: block; margin-top: 38px; border-radius: 12px; overflow: hidden; border: 1px solid var(--eco-line); background: #ffffff; box-shadow: 0 10px 32px rgba(20,32,24,.06); transition: transform var(--ease), box-shadow var(--ease); }
+.workflow-banner-wrapper:focus-visible { outline: 3px solid var(--eco); outline-offset: 4px; }
 .workflow-banner-wrapper:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(34,86,58,.12); }
 .workflow-grid-img { width: 100%; height: auto; display: block; object-fit: cover; }
 
